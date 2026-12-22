@@ -55,27 +55,48 @@ docs/                      分主题参考文档（tela、画布、云端、分�
 剧集/ 成片输出/ logs/ ...  运行期目录（空目录附 说明.txt）
 ```
 
-## 配置与隐私
+## 配置与隐私（重要：请读完）
 
-- **仓库不含任何 API Key、JWT、SSH 私钥、账号信息、参考音频或剧集素材。** `config/*.json` 均为模板，Key 留空、第三方接口默认禁用。
-- 仓库里的 `config/gen_settings.json`、`config/custom_api.json` 等是**空 Key 模板**；你在界面「设置 / 接口配置」里填完 Key 之后，它们就成了含密钥的本机文件——自己维护仓库时别把改动提交（可用 `git update-index --skip-worktree config/gen_settings.json config/custom_api.json` 让 git 忽略本地修改）。`config/dub_refs/`、`*_参考音色.wav`、密钥文件、`剧集/`、`成片输出/`、`logs/` 已在 `.gitignore` 中排除。
-- 本机绝对路径用环境变量覆盖：`OUBU_APP_HOME`、`COMFYUI_MODELS`、`COMFYUI_DIR`、`SR_PYTHON`、`VOX_PY`、`VOX_MODEL`、`OUBU_EP_ROOT`、`MMR_PORT`、`MMR_HOST`。
+**先看结论：GitHub 上的这个仓库里没有任何真实密钥、账号或私人素材。**
 
-## 上传到 GitHub
+- 仓库**不包含**：API Key、JWT、SSH 私钥、云主机地址、账号密码、参考音频、剧集素材、成片、本机绝对路径、作者剧名与角色名。
+- `config/` 下的 json 全部是**空 Key 模板**：`gen_settings.json` 的 `keys` 是 `{}`、`runninghub.api_key` 是空串、`rhtv.jwt` 是空串；`custom_api.json` 的接口全部 `enabled: false`、`auth.key` 是空串；`autodl.json` 的 host/key_path 为空；`dub_presets.json` 的 `presets` 是 `{}`；`dub_refs/`（参考音频）、`*_参考音色.wav` 没有进仓库。
+- 哪些文件不会上传：`.gitignore` 已排除 `剧集/`、`成片输出/`、`logs/`、`thumb_cache/`、`canvas_out/`、`uploads/`、`review_marks/`、`音乐库/`、`runtime/`、`config/dub_refs/`、`*_参考音色.wav`、`autodl_key*`、`*.pem`、`*.key`、`license.json`、`act_sigs.json`、`current_episode.json`。
 
-仓库目录已带 `.gitignore`，在仓库根目录执行：
+### 你填过 Key 之后要注意
+
+你在界面「设置 / 接口配置」里填完 Key，程序会把它写进本机的 `config/gen_settings.json`、`config/custom_api.json` 等文件。这时它们就**不再是空模板**了——你自己再提交、推送时不要把改动提交上去。两个办法：
 
 ```bash
-git init
-git add .
-git status          # 确认没有 dub_refs/、logs/、剧集/、成片输出/ 等被误加入；config/*.json 应为空 Key 模板
-git commit -m "chore: opensource workbench v4"
-git branch -M main
-git remote add origin https://github.com/<你的账号>/<仓库名>.git
-git push -u origin main
+# 办法一（推荐）：让 git 永远忽略这些文件的本地修改
+git update-index --skip-worktree config/gen_settings.json config/custom_api.json config/autodl.json config/tela.json config/paths.json config/dub_settings.json config/dub_presets.json config/local_power.json
+
+# 办法二：提交前先检查有没有改到它们
+git status
+git diff -- config/        # 应该没有输出，或者只有你确实想公开的非密钥改动
 ```
 
-建议第一次先建 **Private** 仓库，在 GitHub 网页端把文件列表过一遍再切 Public。若历史里提交过真实 Key，请立刻在服务商后台吊销并改写历史（`git filter-repo` 或删库重建）。
+不小心把 Key 提交并推上去了怎么办：**立刻去服务商后台吊销/重置那个 Key**，然后改写历史或删库重建——只删文件不够，旧提交里还留着。
+
+### 本机绝对路径
+
+用环境变量覆盖，不必改代码：`OUBU_APP_HOME`、`COMFYUI_MODELS`、`COMFYUI_DIR`、`SR_PYTHON`、`VOX_PY`、`VOX_MODEL`、`OUBU_EP_ROOT`、`MMR_PORT`、`MMR_HOST`。
+
+## 把仓库上传到你自己的 GitHub（仅维护者/二次分发需要）
+
+> 普通用户**不需要**看这一节：直接下载或 `git clone` 本仓库使用即可。这是给「Fork 后想同步到自己仓库」或「二次分发」的人看的。
+
+```bash
+git clone https://github.com/oyq13808483731-del/oubu-comic-studio-v4.git
+cd oubu-comic-studio-v4
+# 改完代码后
+git add .
+git status          # 确认 config/*.json 仍是空 Key 模板，没有 dub_refs/、logs/、剧集/、成片输出/
+git commit -m "描述你的改动"
+git push
+```
+
+如果要推到**你自己的**新仓库：先在 GitHub 网页建一个空仓库（不要勾 README/.gitignore/license），然后 `git remote set-url origin https://github.com/<你的账号>/<仓库名>.git` 再 `git push -u origin main`。
 
 ## 许可
 
