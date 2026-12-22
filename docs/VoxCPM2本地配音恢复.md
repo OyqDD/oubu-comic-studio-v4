@@ -11,7 +11,7 @@
 - `_vox_ok()` 三缺一 → `installed=false` → 界面「本地音色 未安装」。
 
 ## 修复
-1. 重建 `redesign/rebuild-v4/tools/tts_voxcpm_worker.py`（旧版协议见 memory 2026-11-18；推理仍用 GJJ 自带 `custom_nodes/ComfyUI_GJJ_Nodes/vendor/voxcpm`，不装 pip 包，跑在 ComfyUI `.venv`）：
+1. 重建 `<工作台目录>/tools/tts_voxcpm_worker.py`（推理仍用 GJJ 自带 `custom_nodes/ComfyUI_GJJ_Nodes/vendor/voxcpm`，不装 pip 包，跑在 ComfyUI `.venv`）：
    - 协议独立 fd（`os.dup(1)`，模型 print 改 stderr），stdin/stdout 逐行 JSON；启动先发 `{ready:false}`（无 id）。
    - `cmd=load` → `VoxCPM(voxcpm_model_path=…, optimize=False)` → `{ok,loaded,sr:48000}`。
    - `cmd=say`：参考音频 ffmpeg→16k 单声道；`ref + ref_text` → **prompt_wav_path + prompt_text**（终极克隆），缺 ref_text 才退回 `reference_wav_path`；`cfg_value/inference_timesteps/seed` 照传；括号描述不参与（VoxCPM2 无 instruct）。

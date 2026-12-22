@@ -46,7 +46,7 @@
 在工作台根目录（`工作台目录`）跑：
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File redesign\rebuild-v4\deploy\autodl\upload.ps1 `
+powershell -ExecutionPolicy Bypass -File <工作台目录>\deploy\autodl\upload.ps1 `
   -Server connect.westc.seetacloud.com -Port 22910 -LoraOnly
 ```
 
@@ -213,7 +213,7 @@ tail -f logs/comfyui.log
 只补 LoRA，不动大模型，传完顺手在云端自检：
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File redesign\rebuild-v4\deploy\autodl\sync_lora.ps1 `
+powershell -ExecutionPolicy Bypass -File <工作台目录>\deploy\autodl\sync_lora.ps1 `
   -Server connect.westc.seetacloud.com -Port <SSH端口> `
   -Key <工作台目录>\config\autodl_key
 ```

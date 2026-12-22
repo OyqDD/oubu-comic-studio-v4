@@ -76,7 +76,7 @@
 1. 用内置的 06-六段全中文版式系统提示词 + 你的片段调本机 Strata（`reasoning_budget_tokens=1200`、`max_tokens=16000`）。
 2. 解析 JSON（去围栏/尾逗号兜底）→ `_normalize` 补齐：幕号/时间轴/group/缺失字段、refs↔refs_meta↔assets 对齐、assets_meta 数组转字典、文件名与编号对齐、自动给主体/场景/道具定义行补「只取…」「机位以正文为准」「第1格」（`_fix_view_guards`）；每个修复都记在 `fixes`。
 3. 给每个资产写 256×256 灰底 **占位 PNG**（不是真图）。
-4. 落盘 `分镜圣经_第N集.json` + `_gen_prompt.txt` / `_gen_raw.txt` / `_gen_report.json`（默认目录 `工作空间/_av/local_gen/ep{N}_trial/`）。
+4. 落盘 `分镜圣经_第N集.json` + `_gen_prompt.txt` / `_gen_raw.txt` / `_gen_report.json`（默认目录 `工作空间/_local/local_gen/ep{N}_trial/`）。
 5. 自动跑 `tools/check_package.py` 与 `~/.workbuddy/skills/oubu-storyboard/scripts/check_storyboard.py`，结果写进报告。
 
 **试跑结果（2026-12-19 22:2x，城隍庙白狐 284 字原创片段，4 幕，真人写实，qwen4-35b-a3b-ud-iq4_xs）**

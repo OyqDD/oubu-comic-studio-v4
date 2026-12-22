@@ -238,12 +238,12 @@ CLI 硬规则：`--denoise < 1.0` 必须配 `--canvas`；不加 `--mask` 就是�
 
 ComfyUI 生态下载的 H3 INT8 权重（如 Star Ultimate Model Converter 导出的 `*_int8_convrot_pruned.safetensors`）**不能直接给 tela**：tela 只认每个 linear 旁的 `*.comfy_quant` U8 标记（72 字节，内容 `{"format": "int8_tensorwise", "convrot": true, "convrot_groupsize": 256}`）来识别 ConvRot-256 INT8；只写 header `_quantization_metadata` 的 ComfyUI 包会被当普通权重读 I8 失败。
 
-转换脚本：`<工作空间>/_av/make_tela_cobijada.py`（不重算权重、不重编码，只复制 21GB 数据区 + 改 header）：
+转换脚本：`<工作空间>/_local/make_tela_int4.py`（不重算权重、不重编码，只复制 21GB 数据区 + 改 header）：
 - 去掉 `model.diffusion_model.` 前缀，对齐官方 `minimax_h3_ref2va_pruned_int8_convrot.safetensors` 命名；
 - 给 200 个 I8 linear 追加 `*.comfy_quant`（72B, U8）标记；
 - 保留原有 200×`weight_scale` F32 与 BF16 小张量（官方 F16→BF16 无碍）。
 
-实测产物：`D:/tela/models/diffusion_models/minimax-h3-ref2va-int4.safetensors`（20,970,379,368 字节，932 tensors＝732 原始 + 200 comfy_quant，无前缀）。`tela render --checkpoint minimax-h3-ref2va-int4.safetensors` 5 帧 320×192 实测成功：`int8.base`、19.4 GB streamed (7/50)、22.8s、h264 mp4 可出（日志 `_verify/tela_cobijada/cob_test.log`）。`config/tela.json` 的 `checkpoint` 改成该文件名即可启用；INT8 下 LoRA 仍走 `:fold`。
+实测产物：`D:/tela/models/diffusion_models/minimax-h3-ref2va-int4.safetensors`（20,970,379,368 字节，932 tensors＝732 原始 + 200 comfy_quant，无前缀）。`tela render --checkpoint minimax-h3-ref2va-int4.safetensors` 5 帧 320×192 实测成功：`int8.base`、19.4 GB streamed (7/50)、22.8s、h264 mp4 可出（日志 `_local/tela_int4/cob_test.log`）。`config/tela.json` 的 `checkpoint` 改成该文件名即可启用；INT8 下 LoRA 仍走 `:fold`。
 
 ## 文本编码器切换（2026-12-18 02:33）
 

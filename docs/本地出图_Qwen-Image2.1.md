@@ -15,8 +15,8 @@
 
 - 安装目录：`D:/ComfyUI/ComfyUI-Installs/ComfyUI (1)\ComfyUI`（版本 0.37.0，原生含 `TextEncodeQwenImage21` / `QwenImage21Cache`）
 - 新增插件 `custom_nodes/ComfyUI-GGUF`（city96），并在 `.venv` 里 `pip install gguf`
-- 打了一个小补丁：`custom_nodes/ComfyUI-GGUF/loader.py` —— unsloth 的 2.1 GGUF 没写 `general.architecture`，`detect_arch` 认不出（报 `Unknown model architecture!`）。补丁在 arch 为空时按张量特征（`txt_in.` + `img_mlp` + `transformer_blocks.`）识别为 `qwen_image`。**更新该插件后需重新打**（备份：`_verify/ComfyUI-GGUF-loader.py_bak`）。
-- 启动：双击 `redesign/rebuild-v4/启动_Comfy出图.bat`（= `.venv\Scripts\python.exe main.py --listen 127.0.0.1 --port 8188 --lowvram`）。不要用 standalone-env 的 python（没 torch）。
+- 打了一个小补丁：`custom_nodes/ComfyUI-GGUF/loader.py` —— unsloth 的 2.1 GGUF 没写 `general.architecture`，`detect_arch` 认不出（报 `Unknown model architecture!`）。补丁在 arch 为空时按张量特征（`txt_in.` + `img_mlp` + `transformer_blocks.`）识别为 `qwen_image`。**更新该插件后需重新打**（备份：`_local/verify/ComfyUI-GGUF-loader.py_bak`）。
+- 启动：双击 `<工作台目录>/启动_Comfy出图.bat`（= `.venv\Scripts\python.exe main.py --listen 127.0.0.1 --port 8188 --lowvram`）。不要用 standalone-env 的 python（没 torch）。
 
 ## 3. 工作流（API 格式，已启用）
 
@@ -41,8 +41,8 @@
 
 | 测试 | 耗时 | 结果 |
 |---|---|---|
-| t2i「十五岁清瘦少年粗麻短褐湿透…正面全身」1024²/8步 | 46.98s | 单人正面全身写实全身白底，服装/湿发/赤脚细节到位；`_av/_test_qwen21_t2i.png` |
-| edit「外衣改素白交领长袍，脸/发型/站姿/背景不变」 | 42.34s | 脸/发型/姿态/背景保持，外衣换成白色；`_av/_test_qwen21_edit.png` |
+| t2i「十五岁清瘦少年粗麻短褐湿透…正面全身」1024²/8步 | 46.98s | 单人正面全身写实全身白底，服装/湿发/赤脚细节到位；`_local/_test_qwen21_t2i.png` |
+| edit「外衣改素白交领长袍，脸/发型/站姿/背景不变」 | 42.34s | 脸/发型/姿态/背景保持，外衣换成白色；`_local/_test_qwen21_edit.png` |
 | `POST /api/asset/local_gen {key:图片1,mode:t2i}` | 30.2s（热态） | 写入候选池 `asset_candidates/图片1/c20261219_231656_gctt.png`（1024×1024，source=local_qwen） |
 
 **没验证/边界**：

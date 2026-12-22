@@ -24,7 +24,7 @@ import time
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)                       # redesign/rebuild-v4
+ROOT = os.path.dirname(HERE)                       # 工作台根目录
 CFG_PATH = os.path.join(ROOT, "config", "tela.json")
 
 _TELA_HOME = os.path.join(ROOT, "tela")

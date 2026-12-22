@@ -2,8 +2,9 @@
 """造第二个测试包：2 段 × 3 幕 = 6 幕 / 30 秒（结构与 12 幕包完全不同）"""
 import os, json, shutil, zipfile
 
-SRC = r"D:\Program Files\欧布布漫剧\storyboard_workspace_test\测试分镜_功能自检_v1\assets"
-OUT = r"D:\Program Files\欧布布漫剧\storyboard_workspace_test"
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(HERE, "..", "剧集", "测试分镜_功能自检_v1", "assets")
+OUT = os.path.join(HERE, "..", "剧集")
 NAME = "测试分镜_结构变更B"
 
 data = {
