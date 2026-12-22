@@ -1,0 +1,12 @@
+{
+ "unet1": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+ "unet2": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+ "clip": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+ "steps1": 6,
+ "steps2": 6,
+ "res1_mp": 0.4,
+ "res2_mp": 0.8,
+ "short_edge": 672,
+ "short_edge_auto": true,
+ "seed": 696809288949298
+}

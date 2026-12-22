@@ -1,0 +1,620 @@
+{
+  "_readme": [
+    "线上生成能力（provider）声明 —— 自由画布 P3+。",
+    "",
+    "本地 ComfyUI 不在这里：它是内置的 local provider，能力从 workflow_registry.json 自动派生。",
+    "这个文件只放**线上**厂商。",
+    "",
+    "== 怎么用 ==",
+    "1) 在画布右上「⚙ 线上模型」里选一家、填入 API Key 即可（**不用改这个文件**）。",
+    "2) 只有两种情况需要改这里：厂商改了接口路径、或你要加一家新厂商。",
+    "   改完**不用重新打包**，重启一下网关就生效。",
+    "",
+    "== 两个来源（升级不会冲掉你的改动）==",
+    "  随包这份 = 出厂默认；用户目录那份（%LOCALAPPDATA%\\欧布布漫剧\\providers.json）",
+    "  按 id 覆盖出厂默认。所以你改过的那家，覆盖安装后还在。",
+    "",
+    "== 字段 ==",
+    "  id            唯一标识，画布节点上的 provider 字段就存它，**别改已用过的 id**",
+    "  label         界面显示名",
+    "  protocol      用哪个协议族适配：openai_compat / minimax / ark / zhipu / dashscope",
+    "  base_url      接口根地址（注意有的厂商带 /v1、有的不带，要和下面的路径拼得起来）",
+    "  api_key_env   可选。声明了才会要求填 Key；**自建 Ollama / LM Studio 这类没有 Key 的",
+    "                服务不要声明这个字段**，否则会被标成「未配置」挡住。",
+    "  key_required  可选，显式覆盖上一条的推断（true / false）",
+    "  proxy         可选。\"none\" = 强制直连。国内厂商建议 none：",
+    "                本机若开着全局代理，走代理访问国内域名轻则绕远、重则直接 502。",
+    "  extra_headers 可选。厂商要求额外请求头时写这里（如 {\"X-App\": \"xxx\"}）",
+    "  extra_query   可选。要求 URL 上带参数时写这里（如 {\"GroupId\": \"123\"}）",
+    "  api_prefix    可选。**版本路径段**，各家自己读：MiniMax 视频默认 /v1（H3 写 /v2）、方舟 /api/v3、智谱 /api/paas/v4、通义 /api/v1。⚠️ 留空的后果是**该家的文本接口 404**（base_url 里一般不含版本段）。",
+    "  api_style     可选，**只对 MiniMax 的视频生效**。V2 接口（H3）写 \"v2\"；不写走 V1 结构。⚠️ 只改 api_prefix 不改它 → 路径对了但请求体还是 V1 的，必 400。",
+    "  params        可选。这一家所有模型的默认参数，会被 model.params 覆盖",
+    "  models[]      id / label / op / inputs / outputs / params",
+    "                op 是能力类型（text / image / video / audio），缺省时取 outputs 的第一个",
+    "",
+    "== ⚠️ 模型 id 以厂商控制台为准 ==",
+    "下面列的模型 id 是编写时的公开名称，**厂商会调整**（下架旧版、上新版）。",
+    "报「模型不存在 / 未开通」时，先去控制台确认 id，再改这里。",
+    "火山方舟尤其注意：它的模型 id 常常要填控制台里的「接入点 id」(ep-xxxxxxxx) 而不是模型名。",
+    "",
+    "== 输入输出的取值 ==",
+    "只能用：prompt / image / video / audio（与画布通道名逐字一致）。"
+  ],
+  "providers": [
+    {
+      "id": "minimax",
+      "label": "MiniMax 官方（海螺）",
+      "protocol": "minimax",
+      "base_url": "https://api.minimaxi.com",
+      "api_key_env": "MINIMAX_API_KEY",
+      "proxy": "none",
+      "inputs": [
+        "prompt",
+        "image",
+        "video",
+        "audio"
+      ],
+      "outputs": [
+        "image",
+        "video",
+        "audio"
+      ],
+      "params": {},
+      "note": "与本项目本地 H3 模型同源，国内直连。⚠️ 视频有**两代 API 且不能混用**：这一条是 V1（Hailuo 2.3 / 02 在 V1）；当前的 MiniMax-H3 走 V2，要用 H3 用下面那条 **minimax_h3**（已内置，V2 接口）。 💡 **这条的图 / 语音 / 文本可以用「积分」抵扣**：把本条的 Key 换成**订阅 Key**（`sk-cp-` 开头，控制台「套餐详情」页点复制）即可走 Token Plan 积分，不扣账户余额。⚠️ 但 **H3 视频不在积分覆盖范围内**（官方明写「少量特殊模型（MiniMax H3…）暂不支持」），视频请用下面那条 `minimax_h3`，且必须配**按量余额**。",
+      "models": [
+        {
+          "id": "MiniMax-Hailuo-2.3",
+          "label": "海螺 2.3 视频（V1）",
+          "op": "video",
+          "inputs": [
+            "prompt",
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "params": {
+            "duration": 6,
+            "resolution": "1080P"
+          }
+        },
+        {
+          "id": "MiniMax-Hailuo-02",
+          "label": "海螺 02 视频（V1 · 旧）",
+          "op": "video",
+          "inputs": [
+            "prompt",
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "params": {
+            "duration": 6,
+            "resolution": "1080P"
+          }
+        },
+        {
+          "id": "image-01",
+          "label": "图像 01（文生图 / 图生图）",
+          "op": "image",
+          "inputs": [
+            "prompt",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "params": {
+            "aspect_ratio": "16:9"
+          }
+        },
+        {
+          "id": "speech-02-hd",
+          "label": "语音 02-HD",
+          "op": "audio",
+          "inputs": [
+            "prompt"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "params": {
+            "voice_id": "male-qn-qingse"
+          }
+        },
+        {
+          "id": "MiniMax-M2.7",
+          "label": "M2.7（文本 · 默认推理模型）",
+          "op": "text",
+          "inputs": [
+            "prompt"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "params": {}
+        },
+        {
+          "id": "MiniMax-Text-01",
+          "label": "文本 01（旧版）",
+          "op": "text",
+          "inputs": [
+            "prompt"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "minimax_h3",
+      "label": "MiniMax H3（V2 接口）",
+      "protocol": "minimax",
+      "api_style": "v2",
+      "base_url": "https://api.minimaxi.com",
+      "api_prefix": "/v2",
+      "api_key_env": "MINIMAX_API_KEY",
+      "proxy": "none",
+      "inputs": [
+        "prompt",
+        "image",
+        "video",
+        "audio"
+      ],
+      "outputs": [
+        "video"
+      ],
+      "params": {
+        "duration": 5,
+        "resolution": "2K",
+        "ratio": "16:9"
+      },
+      "note": "**V2 接口，与上面那条 minimax（V1）不能混用** —— 不只是路径不同，请求体结构也不一样：V2 用 content[] 数组，提示词是其中一条 text 项，图/视频/音频靠 role 标注用途。所以它是**独立的一条**，而不是加进 minimax 的 models。（2026-09-25 已用官方 OpenAPI spec 逐字段核对：platform.minimax.cn/docs/api-reference/video/generation/api/v2-video-generation.json）⚠️ 三条硬要求：① 提示词必填（不能只给参考图）② 文生视频的 ratio 不能是 adaptive ③ 产物地址在 task.content.url。Key 与上面那条同源（同一台 MiniMax 账号），但**要在本条再填一次**。 ⚠️ **积分 / Token Plan 不能用于 H3**（官方文档：「少量特殊模型（MiniMax H3、音色设计、快速复刻等）暂不支持」；FAQ 亦写明「视频等资源以对应套餐权益为准」）。本条必须用**按量计费 Key**（`sk-api-` 开头，控制台「接口密钥」页）且账户**按量余额充足** —— 余额不足会返回 `1008 / HTTP 402`。注意与「订阅 Key」（`sk-cp-`）**不能混用**，那是走积分的另一套体系。",
+      "models": [
+        {
+          "id": "MiniMax-H3",
+          "label": "H3（主推 · 768P/2K · 原生立体声 · 4~15 秒）",
+          "op": "video",
+          "inputs": [
+            "prompt",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "params": {
+            "duration": 5,
+            "resolution": "2K",
+            "ratio": "16:9"
+          }
+        },
+        {
+          "id": "MiniMax-H3-Max",
+          "label": "H3-Max（极速版 · 480P/768P · 不支持 2K · 5~15 秒）",
+          "op": "video",
+          "inputs": [
+            "prompt",
+            "image",
+            "video",
+            "audio"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "params": {
+            "duration": 5,
+            "resolution": "768P",
+            "ratio": "16:9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ark",
+      "label": "火山方舟（即梦 / Seedance / 豆包）",
+      "protocol": "ark",
+      "base_url": "https://ark.cn-beijing.volces.com",
+      "api_key_env": "ARK_API_KEY",
+      "proxy": "none",
+      "inputs": [
+        "prompt",
+        "image"
+      ],
+      "outputs": [
+        "image",
+        "video",
+        "text"
+      ],
+      "params": {},
+      "note": "模型 id 多数要填控制台的接入点 id（ep-…），控制台里「开通管理」没开通的模型会报未开通。",
+      "models": [
+        {
+          "id": "doubao-seedance-1-0-pro-250528",
+          "label": "Seedance 1.0 pro（视频）",
+          "op": "video",
+          "inputs": [
+            "prompt",
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "params": {
+            "duration": 5,
+            "ratio": "16:9",
+            "resolution": "1080p"
+          }
+        },
+        {
+          "id": "doubao-seedance-1-0-lite-t2v-250428",
+          "label": "Seedance 1.0 lite 文生视频",
+          "op": "video",
+          "inputs": [
+            "prompt"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "params": {
+            "duration": 5
+          }
+        },
+        {
+          "id": "doubao-seedream-4-0-250828",
+          "label": "Seedream 4.0（图像/图生图）",
+          "op": "image",
+          "inputs": [
+            "prompt",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "params": {
+            "size": "2K",
+            "response_format": "url"
+          }
+        },
+        {
+          "id": "doubao-seed-1-6-250615",
+          "label": "豆包 1.6（文本）",
+          "op": "text",
+          "inputs": [
+            "prompt"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "params": {}
+        }
+      ],
+      "api_prefix": "/api/v3"
+    },
+    {
+      "id": "zhipu",
+      "label": "智谱（CogView / CogVideoX / GLM）",
+      "protocol": "zhipu",
+      "base_url": "https://open.bigmodel.cn",
+      "api_key_env": "ZHIPU_API_KEY",
+      "proxy": "none",
+      "inputs": [
+        "prompt",
+        "image"
+      ],
+      "outputs": [
+        "image",
+        "video",
+        "text"
+      ],
+      "params": {},
+      "note": "文本走 OpenAI 兼容端点；图像 CogView、视频 CogVideoX 各有自己的路径。",
+      "models": [
+        {
+          "id": "cogvideox-3",
+          "label": "CogVideoX-3（视频）",
+          "op": "video",
+          "inputs": [
+            "prompt",
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "params": {}
+        },
+        {
+          "id": "cogview-4",
+          "label": "CogView-4（图像）",
+          "op": "image",
+          "inputs": [
+            "prompt",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "params": {
+            "size": "1024x1024"
+          }
+        },
+        {
+          "id": "glm-4-plus",
+          "label": "GLM-4-Plus（文本）",
+          "op": "text",
+          "inputs": [
+            "prompt"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "params": {}
+        }
+      ],
+      "api_prefix": "/api/paas/v4"
+    },
+    {
+      "id": "dashscope",
+      "label": "阿里通义（万相 / 百炼）",
+      "protocol": "dashscope",
+      "base_url": "https://dashscope.aliyuncs.com",
+      "api_key_env": "DASHSCOPE_API_KEY",
+      "proxy": "none",
+      "inputs": [
+        "prompt",
+        "image"
+      ],
+      "outputs": [
+        "image",
+        "video",
+        "text"
+      ],
+      "params": {},
+      "note": "与本地 qwen 系模型同源。图像/视频都是异步任务（代码里已带上必需的 X-DashScope-Async 头）。",
+      "models": [
+        {
+          "id": "wan2.2-t2v-plus",
+          "label": "万相 2.2 视频",
+          "op": "video",
+          "inputs": [
+            "prompt",
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "params": {
+            "resolution": "1080P",
+            "duration": 5
+          }
+        },
+        {
+          "id": "wanx2.1-t2i-turbo",
+          "label": "万相 2.1 图像（快）",
+          "op": "image",
+          "inputs": [
+            "prompt"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "params": {
+            "size": "1024*1024"
+          }
+        },
+        {
+          "id": "qwen-plus",
+          "label": "通义千问 Plus（文本）",
+          "op": "text",
+          "inputs": [
+            "prompt"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "params": {}
+        }
+      ],
+      "api_prefix": "/api/v1"
+    },
+    {
+      "id": "openai_compat",
+      "label": "OpenAI 兼容（中转站 / 自建服务）",
+      "protocol": "openai_compat",
+      "base_url": "https://api.openai.com/v1",
+      "api_key_env": "OPENAI_API_KEY",
+      "proxy": "",
+      "inputs": [
+        "prompt",
+        "image"
+      ],
+      "outputs": [
+        "image",
+        "audio",
+        "text"
+      ],
+      "params": {},
+      "note": "通用性最强的一家：多数中转站、自建 vLLM / one-api 都吃这套。把 base_url 换成你的中转地址即可。海外官方域名建议保留 proxy 为空（跟随系统代理）。 ⚠️ **别把国内厂商（MiniMax / 火山 / 智谱…）的地址填到这里指望出视频**：它们提供的 OpenAI 兼容端点**通常只有文本对话**（2026-09-25 实测 MiniMax 只有 `POST /v1/chat/completions`，用 OpenAI 风格的 `/v1/video/generations` 直接 404）；图像/视频/语音得打各厂商**自己的**接口。要出视频请选对应的厂商条目（如「MiniMax H3（V2 接口）」），别在这条上想办法。",
+      "models": [
+        {
+          "id": "gpt-image-1",
+          "label": "gpt-image-1（图像/图生图）",
+          "op": "image",
+          "inputs": [
+            "prompt",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "params": {
+            "size": "1024x1024"
+          }
+        },
+        {
+          "id": "dall-e-3",
+          "label": "DALL·E 3（文生图）",
+          "op": "image",
+          "inputs": [
+            "prompt"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "params": {
+            "size": "1024x1024"
+          }
+        },
+        {
+          "id": "tts-1",
+          "label": "TTS-1（语音）",
+          "op": "audio",
+          "inputs": [
+            "prompt"
+          ],
+          "outputs": [
+            "audio"
+          ],
+          "params": {
+            "voice": "alloy"
+          }
+        },
+        {
+          "id": "gpt-4o-mini",
+          "label": "GPT-4o mini（文本）",
+          "op": "text",
+          "inputs": [
+            "prompt"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "agnes",
+      "label": "Agnes AI（agnes-ai.cn）",
+      "protocol": "openai_compat",
+      "base_url": "https://api.agnes-ai.cn/v1",
+      "api_key_env": "AGNES_API_KEY",
+      "proxy": "",
+      "inputs": [
+        "prompt",
+        "image"
+      ],
+      "outputs": [
+        "text",
+        "image",
+        "video"
+      ],
+      "params": {},
+      "note": "Agnes 国内站（api.agnes-ai.cn）。文本 /chat/completions、图像 /images/generations 均为 OpenAI 兼容；视频走官方 /v1/videos 提交 + 根路径 /agnesapi 轮询（需本版的 openai_compat 视频适配，V6.4.1 起内置）。国际站 apihub.agnes-ai.com 的 Key 与国内站不互通。首次使用在「线上模型」里填 Agnes 的 API Key。",
+      "models": [
+        {
+          "id": "agnes-3.0-flash",
+          "label": "Agnes 3.0 Flash（文本）",
+          "op": "text",
+          "inputs": [
+            "prompt"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "params": {}
+        },
+        {
+          "id": "agnes-2.5-flash",
+          "label": "Agnes 2.5 Flash（文本）",
+          "op": "text",
+          "inputs": [
+            "prompt"
+          ],
+          "outputs": [
+            "text"
+          ],
+          "params": {}
+        },
+        {
+          "id": "agnes-image-2.5-flash",
+          "label": "Agnes 图像 2.5 Flash",
+          "op": "image",
+          "inputs": [
+            "prompt",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "params": {
+            "size": "1024x1024"
+          }
+        },
+        {
+          "id": "agnes-image-2.1-flash",
+          "label": "Agnes 图像 2.1 Flash",
+          "op": "image",
+          "inputs": [
+            "prompt",
+            "image"
+          ],
+          "outputs": [
+            "image"
+          ],
+          "params": {
+            "size": "1024x1024"
+          }
+        },
+        {
+          "id": "agnes-video-2.5-flash",
+          "label": "Agnes 视频 2.5 Flash",
+          "op": "video",
+          "inputs": [
+            "prompt",
+            "image"
+          ],
+          "outputs": [
+            "video"
+          ],
+          "params": {
+            "seconds": "6",
+            "size": "720P",
+            "aspect_ratio": "16:9"
+          }
+        }
+      ]
+    }
+  ],
+  "_example_local_no_key": {
+    "_comment": "不需要 Key 的自建服务长这样（Ollama / LM Studio / vLLM）——注意**不写 api_key_env**：",
+    "id": "my-ollama",
+    "label": "本机 Ollama",
+    "protocol": "openai_compat",
+    "base_url": "http://127.0.0.1:11434/v1",
+    "proxy": "none",
+    "inputs": [
+      "prompt"
+    ],
+    "outputs": [
+      "text"
+    ],
+    "models": [
+      {
+        "id": "qwen2.5:14b",
+        "label": "本地 Qwen2.5",
+        "op": "text",
+        "inputs": [
+          "prompt"
+        ],
+        "outputs": [
+          "text"
+        ]
+      }
+    ]
+  }
+}

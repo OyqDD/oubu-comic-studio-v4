@@ -1,0 +1,118 @@
+{
+ "items": [
+  {
+   "id": "custom_video_1",
+   "name": "Grsai · minimax-h3",
+   "kind": "video",
+   "enabled": false,
+   "method": "POST",
+   "url": "https://grsaiapi.com/v1/api/generate",
+   "model": "",
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "key": "",
+    "query_name": "Authorization"
+   },
+   "headers": {},
+   "body_tpl": "{\"model\": \"minimax-h3\", \"prompt\": \"{{prompt}}\", \"aspectRatio\": \"{{orientation}}\", \"images\": \"{{images}}\", \"resolution\": \"768p\", \"duration\": {{duration}}, \"seed\": {{seed}}, \"promptSkill\": false, \"replyType\": \"async\"}",
+   "image_mode": "b64",
+   "upload": {
+    "url": "",
+    "field": "file",
+    "resp_path": "data.url",
+    "id_prefix": "",
+    "headers": {}
+   },
+   "mode": "async",
+   "async": {
+    "id_path": "id",
+    "poll_url": "https://grsaiapi.com/v1/api/result?id={{task_id}}",
+    "poll_method": "GET",
+    "status_path": "status",
+    "success": [
+     "succeeded"
+    ],
+    "interval": 8,
+    "timeout": 1800,
+    "fail": [
+     "FAILED",
+     "failed",
+     "error"
+    ]
+   },
+   "result_path": "results[0].url",
+   "result_type": "url",
+   "result_req": {
+    "url": "",
+    "method": "GET",
+    "body_tpl": "{}"
+   },
+   "timeout": 60,
+   "retries": 2,
+   "concurrency": 2,
+   "fallback": [],
+   "tested_at": "",
+   "test_ms": 0,
+   "last_error": ""
+  },
+  {
+   "id": "custom_image_2",
+   "name": "Grsai · gpt-image-2",
+   "kind": "image",
+   "enabled": false,
+   "method": "POST",
+   "url": "https://grsaiapi.com/v1/api/generate",
+   "model": "",
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "key": "",
+    "query_name": "Authorization"
+   },
+   "headers": {},
+   "body_tpl": "{\"model\": \"gpt-image-2\", \"prompt\": \"{{prompt}}\", \"images\": \"{{images}}\", \"aspectRatio\": \"{{ratio}}\", \"quality\": \"auto\", \"replyType\": \"json\"}",
+   "image_mode": "b64",
+   "upload": {
+    "url": "",
+    "field": "file",
+    "resp_path": "data.url",
+    "id_prefix": "",
+    "headers": {}
+   },
+   "mode": "sync",
+   "async": {
+    "id_path": "data.task_id",
+    "poll_url": "",
+    "poll_method": "GET",
+    "status_path": "data.status",
+    "success": [
+     "SUCCEEDED",
+     "succeeded",
+     "success"
+    ],
+    "interval": 3,
+    "timeout": 600,
+    "fail": [
+     "FAILED",
+     "failed",
+     "error"
+    ]
+   },
+   "result_path": "results[0].url",
+   "result_type": "url",
+   "result_req": {
+    "url": "",
+    "method": "GET",
+    "body_tpl": "{}"
+   },
+   "timeout": 180,
+   "retries": 2,
+   "concurrency": 2,
+   "fallback": [],
+   "tested_at": "",
+   "test_ms": 0,
+   "last_error": ""
+  }
+ ]
+}

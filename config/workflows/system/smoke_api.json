@@ -1,0 +1,39 @@
+{
+  "10": {
+    "class_type": "PrimitiveInt",
+    "inputs": {
+      "value": 64
+    }
+  },
+  "11": {
+    "class_type": "PrimitiveInt",
+    "inputs": {
+      "value": 64
+    }
+  },
+  "1": {
+    "class_type": "EmptyImage",
+    "inputs": {
+      "width": [
+        "10",
+        0
+      ],
+      "height": [
+        "11",
+        0
+      ],
+      "batch_size": 1,
+      "color": 0
+    }
+  },
+  "2": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "1",
+        0
+      ],
+      "filename_prefix": "OBBComic/_smoke"
+    }
+  }
+}

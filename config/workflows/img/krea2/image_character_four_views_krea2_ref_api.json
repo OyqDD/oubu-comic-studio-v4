@@ -1,0 +1,193 @@
+{
+ "1": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "__OBB_NEED_INPUT__.png",
+   "upload": "image"
+  }
+ },
+ "2": {
+  "class_type": "ImageScaleToTotalPixels",
+  "inputs": {
+   "image": [
+    "1",
+    0
+   ],
+   "upscale_method": "lanczos",
+   "megapixels": 1,
+   "resolution_steps": 8
+  }
+ },
+ "3": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+   "type": "krea2",
+   "device": "default"
+  }
+ },
+ "4": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "qwen_image_vae.safetensors"
+  }
+ },
+ "5": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "krea2_turbo_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "6": {
+  "class_type": "PrimitiveStringMultiline",
+  "inputs": {
+   "value": ""
+  }
+ },
+ "7": {
+  "class_type": "Krea2EditGroundedEncode",
+  "inputs": {
+   "clip": [
+    "3",
+    0
+   ],
+   "image": [
+    "2",
+    0
+   ],
+   "prompt": [
+    "6",
+    0
+   ],
+   "grounding_px": 512,
+   "system_prompt": ""
+  }
+ },
+ "8": {
+  "class_type": "Krea2EditGroundedEncode",
+  "inputs": {
+   "clip": [
+    "3",
+    0
+   ],
+   "image": [
+    "2",
+    0
+   ],
+   "prompt": "four full-body figures, five full-body figures, extra person, duplicate person, duplicate profile, two profile figures, two side views, left-facing profile, profile facing image left, mirrored profile, opposite-side profile, additional angle, three-quarter view, front three-quarter, rear three-quarter, extra portrait, hand gesture in portrait, visible hand near face, multiple poses, random turnaround, overlapping figures, crowded layout,",
+   "grounding_px": 512,
+   "system_prompt": ""
+  }
+ },
+ "9": {
+  "class_type": "EmptySD3LatentImage",
+  "inputs": {
+   "width": 1600,
+   "height": 1024,
+   "batch_size": 1
+  }
+ },
+ "10": {
+  "class_type": "Krea2EditModelPatch",
+  "inputs": {
+   "model": [
+    "15",
+    0
+   ],
+   "source_latent": [
+    "14",
+    0
+   ],
+   "vae": [
+    "4",
+    0
+   ],
+   "source_image": [
+    "2",
+    0
+   ],
+   "target_latent": [
+    "9",
+    0
+   ],
+   "ref_boost": 4,
+   "ref_boost_a": 1,
+   "fit_mode": "fit"
+  }
+ },
+ "11": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "10",
+    0
+   ],
+   "positive": [
+    "7",
+    0
+   ],
+   "negative": [
+    "8",
+    0
+   ],
+   "latent_image": [
+    "9",
+    0
+   ],
+   "seed": 4419907745192335,
+   "steps": 8,
+   "cfg": 1,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "denoise": 1
+  }
+ },
+ "12": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "11",
+    0
+   ],
+   "vae": [
+    "4",
+    0
+   ]
+  }
+ },
+ "13": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "12",
+    0
+   ],
+   "filename_prefix": "character_four_views/krea2_ref"
+  }
+ },
+ "14": {
+  "class_type": "VAEEncode",
+  "inputs": {
+   "pixels": [
+    "2",
+    0
+   ],
+   "vae": [
+    "4",
+    0
+   ]
+  }
+ },
+ "15": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "5",
+    0
+   ],
+   "lora_name": "krea2四视图lora.safetensors",
+   "strength_model": 1
+  }
+ }
+}

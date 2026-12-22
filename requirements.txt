@@ -1,0 +1,12 @@
+# 欧布布漫剧工作台 v4 · Python 依赖（Python 3.12）
+# 安装：python -m pip install -r requirements.txt
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.0
+requests>=2.31
+opencv-python>=4.8
+numpy>=1.24
+pillow>=10.0
+python-multipart>=0.0.9
+# ui/layout.pyc（渲染管线）顶层 import gradio，必须安装；实测 6.26.0 可用
+gradio>=4.44

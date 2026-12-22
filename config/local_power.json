@@ -1,0 +1,21 @@
+{
+ "strata": {
+  "enabled": false,
+  "auto_start": false,
+  "auto_stop": true,
+  "idle_sec": 45,
+  "start_timeout": 150,
+  "profile": "app-1",
+  "control_dir": ""
+ },
+ "comfy": {
+  "enabled": false,
+  "auto_start": false,
+  "auto_stop": true,
+  "idle_sec": 300,
+  "start_timeout": 150,
+  "base_url": "http://127.0.0.1:8188",
+  "comfy_dir": "",
+  "log": "logs/comfy_autopower.log"
+ }
+}

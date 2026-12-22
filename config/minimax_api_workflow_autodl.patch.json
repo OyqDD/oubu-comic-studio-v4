@@ -1,0 +1,34 @@
+{
+  "_说明": "AutoDL（RTX 4090 D / 24G）相对母本 minimax_api_workflow.json 的覆盖值。母本永远只有一份，云端只写这里；运行时深拷贝母本再套上本文件。改公共参数（步数/采样器/LoRA/码率）只改母本，两边自动同步。",
+  "_字段": "nodes.<节点号>.<参数名> = 覆盖值；节点号必须存在于母本，否则跳过并打日志。",
+  "_对应旧文件": "原 minimax_api_workflow_4090d.json 已废弃，仅作备份保留，代码不再读取。",
+  "backend": "autodl",
+  "nodes": {
+    "213": {
+      "upscale_method": "real_esrgan",
+      "device": "gpu"
+    },
+    "207": {
+      "reserved": 0.5
+    },
+    "229": {
+      "reserved": 0.5
+    },
+    "178": {
+      "reuse_threshold": 0.35,
+      "start_percent": 0.3,
+      "end_percent": 0.92
+    },
+    "231": {
+      "reuse_threshold": 0.35,
+      "start_percent": 0.35,
+      "end_percent": 0.95
+    }
+  },
+  "_各项理由": {
+    "213": "云端 NvVFX 初始化失败(code -12)，改 Real-ESRGAN 超分后面积重采样缩回；GPU 上只能 area，不能用 lanczos",
+    "207/229": "显存预留 0.2GB 太极限，24G 卡留 0.5GB 抗碎片",
+    "178": "主采样 20 步，EasyCache 阈值放宽一档，多给一步复用机会",
+    "231": "refine 只 denoise 0.2，画面变化小，可以更敢复用"
+  }
+}

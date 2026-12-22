@@ -1,0 +1,121 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "MiniMaxH3VoiceProfileT8",
+    "inputs": {
+      "voice_mode": "described_voice",
+      "speaker_id": "narrator",
+      "voice_description": "an adult woman with a natural warm mid-low voice, close conversational presence, clear diction, restrained emotion, and realistic human micro-pauses",
+      "language": "Chinese",
+      "rights_confirmed": false,
+      "reference_start_seconds": 0,
+      "reference_duration_seconds": 0,
+      "highpass_60hz": true,
+      "peak_limit_minus_3_dbfs": true
+    }
+  },
+  "6": {
+    "class_type": "MiniMaxH3SpeechPlanT8",
+    "inputs": {
+      "voice_profile": [
+        "5",
+        0
+      ],
+      "text": "{{prompt}}",
+      "language": "Chinese",
+      "acting_direction": "natural, sincere, restrained everyday delivery with clear articulation",
+      "emotion": "neutral",
+      "emotion_intensity": 0.6,
+      "space": "studio",
+      "chunking": "single_segment",
+      "target_units": 18,
+      "max_units": 24
+    }
+  },
+  "7": {
+    "class_type": "MiniMaxH3SpeechStudioT8",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "clip": [
+        "2",
+        0
+      ],
+      "video_vae": [
+        "3",
+        0
+      ],
+      "audio_vae": [
+        "4",
+        0
+      ],
+      "voice_profile": [
+        "5",
+        0
+      ],
+      "speech_plan": [
+        "6",
+        0
+      ],
+      "segment_index": 0,
+      "seed": 424242,
+      "render_seconds": 10,
+      "resolution": 32,
+      "steps": 20,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "shift_video": 12,
+      "shift_audio": 3,
+      "trim_mode": "none",
+      "verify_mode": "off",
+      "asr_model_directory": "",
+      "asr_language": "Chinese",
+      "min_similarity": 0.85,
+      "unload_asr_after_verify": true,
+      "speaker_check_mode": "off",
+      "speaker_model_directory": "",
+      "min_speaker_similarity": 0.86,
+      "unload_speaker_after_verify": true,
+      "peak_limit_dbfs": -1,
+      "release_policy": "unload_all_models"
+    }
+  },
+  "8": {
+    "class_type": "SaveAudio",
+    "inputs": {
+      "audio": [
+        "7",
+        0
+      ],
+      "filename_prefix": "obb_speech/describe"
+    }
+  }
+}

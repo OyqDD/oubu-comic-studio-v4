@@ -1,0 +1,217 @@
+{
+ "4": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "11",
+    0
+   ],
+   "filename_prefix": "krea2_identity_edit"
+  }
+ },
+ "5": {
+  "class_type": "ImageScaleToTotalPixels",
+  "inputs": {
+   "image": [
+    "7",
+    0
+   ],
+   "upscale_method": "lanczos",
+   "megapixels": 1,
+   "resolution_steps": 8
+  }
+ },
+ "7": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "__OBB_NEED_INPUT__.png",
+   "upload": "image"
+  }
+ },
+ "8": {
+  "class_type": "VAEEncode",
+  "inputs": {
+   "pixels": [
+    "5",
+    0
+   ],
+   "vae": [
+    "10",
+    0
+   ]
+  }
+ },
+ "9": {
+  "class_type": "EmptySD3LatentImage",
+  "inputs": {
+   "width": [
+    "16",
+    0
+   ],
+   "height": [
+    "16",
+    1
+   ],
+   "batch_size": 1
+  }
+ },
+ "10": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "qwen_image_vae.safetensors"
+  }
+ },
+ "11": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "12",
+    0
+   ],
+   "vae": [
+    "10",
+    0
+   ]
+  }
+ },
+ "12": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "14",
+    0
+   ],
+   "positive": [
+    "17",
+    0
+   ],
+   "negative": [
+    "13",
+    0
+   ],
+   "latent_image": [
+    "9",
+    0
+   ],
+   "seed": [
+    "20",
+    0
+   ],
+   "steps": 10,
+   "cfg": 1,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "denoise": 1
+  }
+ },
+ "13": {
+  "class_type": "Krea2EditGroundedEncode",
+  "inputs": {
+   "clip": [
+    "15",
+    0
+   ],
+   "image": [
+    "5",
+    0
+   ],
+   "prompt": "",
+   "grounding_px": 768,
+   "system_prompt": ""
+  }
+ },
+ "14": {
+  "class_type": "Krea2EditModelPatch",
+  "inputs": {
+   "model": [
+    "19",
+    0
+   ],
+   "source_latent": [
+    "8",
+    0
+   ],
+   "vae": [
+    "10",
+    0
+   ],
+   "source_image": [
+    "5",
+    0
+   ],
+   "target_latent": [
+    "9",
+    0
+   ],
+   "ref_boost": 3.0,
+   "ref_boost_a": 3.0,
+   "fit_mode": "fit"
+  }
+ },
+ "15": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+   "type": "krea2",
+   "device": "default"
+  }
+ },
+ "16": {
+  "class_type": "GetImageSize+",
+  "inputs": {
+   "image": [
+    "5",
+    0
+   ]
+  }
+ },
+ "17": {
+  "class_type": "Krea2EditGroundedEncode",
+  "inputs": {
+   "clip": [
+    "15",
+    0
+   ],
+   "image": [
+    "5",
+    0
+   ],
+   "prompt": "",
+   "grounding_px": 768,
+   "system_prompt": ""
+  }
+ },
+ "18": {
+  "class_type": "PrimitiveStringMultiline",
+  "inputs": {
+   "value": "Replace the image style with this style."
+  }
+ },
+ "20": {
+  "class_type": "Seed (rgthree)",
+  "inputs": {
+   "seed": -1
+  }
+ },
+ "21": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "krea2_turbo_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "19": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "21",
+    0
+   ],
+   "lora_name": "krea2_identity_edit_v1_2_r128.safetensors",
+   "strength_model": 1.0
+  },
+  "_meta": {
+   "title": "Identity Edit LoRA（v1.2 r128）"
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "map": {
+  "旁白": {
+   "voice": "zh-CN-XiaoxiaoNeural",
+   "rate": "+12%"
+  },
+  "广播": {
+   "voice": "zh-CN-YunyangNeural",
+   "rate": "+8%"
+  },
+  "_default": {
+   "voice": "zh-CN-XiaoxiaoNeural",
+   "rate": "+10%"
+  }
+ }
+}

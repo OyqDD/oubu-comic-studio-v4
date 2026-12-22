@@ -1,0 +1,13 @@
+{
+ "audio_fade": 0.0,
+ "audio_bitrate": "192k",
+ "tail_strip": 2,
+ "tail_strip_w": 608,
+ "tail_strip_win": 0.5,
+ "tail_relay": false,
+ "group_split": false,
+ "sage_attention": false,
+ "video_relay": false,
+ "swap_blocks": 8,
+ "auto_free_mem": true
+}

@@ -1,0 +1,126 @@
+{
+ "27": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "30",
+    0
+   ],
+   "filename_prefix": "Krea2-"
+  }
+ },
+ "28": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "37",
+    0
+   ],
+   "positive": [
+    "53",
+    0
+   ],
+   "negative": [
+    "31",
+    0
+   ],
+   "latent_image": [
+    "29",
+    0
+   ],
+   "seed": 123456789,
+   "steps": 8,
+   "cfg": 1,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "denoise": 1
+  }
+ },
+ "29": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": [
+    "55",
+    0
+   ],
+   "height": [
+    "55",
+    1
+   ],
+   "batch_size": 1
+  }
+ },
+ "30": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "28",
+    0
+   ],
+   "vae": [
+    "34",
+    0
+   ]
+  }
+ },
+ "31": {
+  "class_type": "ConditioningZeroOut",
+  "inputs": {
+   "conditioning": [
+    "53",
+    0
+   ]
+  }
+ },
+ "34": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "qwen_image_vae.safetensors"
+  }
+ },
+ "35": {
+  "class_type": "Seed (rgthree)",
+  "inputs": {
+   "seed": 685212704886219
+  }
+ },
+ "36": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+   "type": "krea2",
+   "device": "default"
+  }
+ },
+ "37": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "krea2_turbo_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "50": {
+  "class_type": "PrimitiveStringMultiline",
+  "inputs": {
+   "value": ""
+  }
+ },
+ "53": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "36",
+    0
+   ],
+   "text": ""
+  }
+ },
+ "55": {
+  "class_type": "ResolutionSelector",
+  "inputs": {
+   "aspect_ratio": "9:16 (Portrait Widescreen)",
+   "megapixels": 1.2,
+   "multiple": 32
+  }
+ }
+}

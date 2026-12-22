@@ -1,0 +1,143 @@
+{
+ "version": 1,
+ "_note": "本地工作流槽位注册表。workflow 为 ComfyUI API 格式 JSON；slots 把「节点 id + 输入名」绑定成语义槽位。管理界面：工作台侧栏「🧰 工坊 → 工作流槽位」。",
+ "assets": {
+  "image": [
+   {
+    "id": "doubao_manual",
+    "name": "豆包生图（手动导入候选）",
+    "kind": "manual",
+    "enabled": true,
+    "base_url": "",
+    "workflow_id": "",
+    "note": "在豆包出图 → 工坊「资产抽卡」上传多张候选 → 对比选主图写回资产库。不调用任何线上 API。"
+   },
+   {
+    "id": "local_qwen_image",
+    "name": "本地 Qwen-Image 2.1（GGUF Q4）",
+    "kind": "comfyui",
+    "enabled": true,
+    "base_url": "http://127.0.0.1:8188",
+    "workflow_id": "qwen_image_2_1_t2i",
+    "note": "本机 ComfyUI 8188：Qwen-Image 2.1 Q4_K_M + qwen3vl_8b_w4a8 + 8步 LoRA；出图结果写候选池。"
+   }
+  ]
+ },
+ "workflows": [
+  {
+   "id": "qwen_image_2_1_t2i",
+   "name": "Qwen-Image 2.1 文生图（GGUF Q4 · 8步 LoRA · 8G可跑）",
+   "media": "image",
+   "enabled": true,
+   "reserved": false,
+   "workflow_file": "workflows/qwen_image_2_1_t2i.json",
+   "note": "UnetLoaderGGUF Q4_K_M + CLIP qwen3vl_8b_w4a8 + VAE + 8步 Turbo LoRA；ComfyUI 需装 custom_nodes/ComfyUI-GGUF。",
+   "slots": [
+    {
+     "slot": "prompt",
+     "node": "6",
+     "input": "prompt",
+     "label": "正向提示词"
+    },
+    {
+     "slot": "negative_prompt",
+     "node": "6",
+     "input": "negative_prompt",
+     "label": "负向提示词"
+    },
+    {
+     "slot": "width",
+     "node": "7",
+     "input": "width",
+     "label": "宽"
+    },
+    {
+     "slot": "height",
+     "node": "7",
+     "input": "height",
+     "label": "高"
+    },
+    {
+     "slot": "seed",
+     "node": "8",
+     "input": "seed",
+     "label": "种子"
+    },
+    {
+     "slot": "steps",
+     "node": "8",
+     "input": "steps",
+     "label": "步数(8=Turbo)"
+    },
+    {
+     "slot": "cfg",
+     "node": "8",
+     "input": "cfg",
+     "label": "CFG(1.0)"
+    },
+    {
+     "slot": "lora_strength",
+     "node": "5",
+     "input": "strength_model",
+     "label": "Turbo LoRA 强度"
+    }
+   ]
+  },
+  {
+   "id": "qwen_image_2_1_edit",
+   "name": "Qwen-Image 2.1 图生图/编辑（GGUF Q4 · 8步 LoRA）",
+   "media": "image",
+   "enabled": true,
+   "reserved": false,
+   "note": "同一套权重；ref_image_1 挂参考图（TextEncodeQwenImage21 的 images.image_1）；需要第二张参考图时由接口动态加 LoadImage 62 + images.image_2；输出 latent 直接进 KSampler。",
+   "workflow_file": "workflows/qwen_image_2_1_edit.json",
+   "slots": [
+    {
+     "slot": "prompt",
+     "node": "6",
+     "input": "prompt",
+     "label": "编辑指令"
+    },
+    {
+     "slot": "negative_prompt",
+     "node": "6",
+     "input": "negative_prompt",
+     "label": "负向"
+    },
+    {
+     "slot": "ref_image_1",
+     "node": "61",
+     "input": "image",
+     "label": "参考图1"
+    },
+    {
+     "slot": "resolution",
+     "node": "6",
+     "input": "resolution",
+     "label": "参考图分辨率"
+    },
+    {
+     "slot": "seed",
+     "node": "8",
+     "input": "seed",
+     "label": "种子"
+    },
+    {
+     "slot": "steps",
+     "node": "8",
+     "input": "steps",
+     "label": "步数"
+    },
+    {
+     "slot": "cfg",
+     "node": "8",
+     "input": "cfg",
+     "label": "CFG"
+    }
+   ],
+   "base_url": "",
+   "updated_time": 1797835614,
+   "unresolved_placeholders": []
+  }
+ ]
+}

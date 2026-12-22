@@ -1,0 +1,67 @@
+{
+ "_note": "LoRA 链。两条改法：设置页「⑤ LoRA 链」改完点保存；或直接改本文件（按 mtime 读，刷新页面即生效，不用重启服务）。",
+ "_note_chain": "loras 的顺序 = 串联顺序：上一条的输出喂给下一条。三条都在 ComfyUI 的 lora 名单里（KinetiX 走 extra_model_paths，不在 模型目录 loras 目录）。",
+ "_note_w": "w = 一采强度（决定动作骨架）；w2 = 二采强度（只细化，缺省 = w）。w 填 0 或 enabled=false = 这条不挂，链上不留节点，不影响其它条。",
+ "_note_acts": "acts 三种写法：\"auto\" = 逐幕自动识别武戏（推荐，换任何 zip 都适用）；[25,26] = 只给这些幕号；[] = 全部幕生效。auto 判据全部取自分镜 JSON：①标题含武戏/打斗/交手…直接算、含文戏/对话/谈判…直接不算；②refs 里出现「战斗态/战态/武态/战损」+9；③动作动词加权（劈斩横扫格挡闪身…每字3分，冲刺爆轰扑抓撕…每字1分，「撞」故意不计，文戏里全是「撞见」）；④台词占比<0.8% 再 +6。总分 >= auto_min 才上。整包一幕后都没判出来时退回全幕生效并告警。",
+ "_note_tune": "调法：动作不够猛 → 抬 H3_Combat_V2；形变/糊脸多 → 抬 Motion_Repair_V2；挥砍拖沓、位移不够快 → 抬 KinetiX（这条本来就该到 2.0 才有明显感觉）。反过来就降。三条同时抬到 3 以上容易过曝失控。 文戏只受 Motion_Repair 影响：想更稳抬 dialogue_motion_w，想留住文戏自然节奏就压到 0.15。KinetiX 甜点 1.3-1.6，极限 1.8-2.0。",
+ "enabled": true,
+ "acts": "auto",
+ "auto_min": 15,
+ "loras": [
+  {
+   "file": "H3_Combat_V2.safetensors",
+   "w": 1.0,
+   "w2": 1.0,
+   "enabled": true
+  },
+  {
+   "file": "Motion_Repair_V2.safetensors",
+   "w": 0.3,
+   "w2": 0.3,
+   "enabled": true
+  },
+  {
+   "file": "KinetiX_act_weapon_speed_h3_v1.safetensors",
+   "w": 1.4,
+   "w2": 1.4,
+   "enabled": true
+  },
+  {
+   "file": "pika_h3_flex_ref2va_v1_bf16.safetensors",
+   "w": 1.0,
+   "w2": 1.0,
+   "enabled": true
+  }
+ ],
+ "dialogue_motion_w": 0.18,
+ "chains": {
+  "combat": [
+   {
+    "file": "H3_Combat_V2.safetensors",
+    "w": 1.0,
+    "w2": 1.0,
+    "enabled": true
+   },
+   {
+    "file": "Motion_Repair_V2.safetensors",
+    "w": 0.3,
+    "w2": 0.3,
+    "enabled": true
+   },
+   {
+    "file": "KinetiX_act_weapon_speed_h3_v1.safetensors",
+    "w": 1.4,
+    "w2": 1.4,
+    "enabled": true
+   },
+   {
+    "file": "pika_h3_flex_ref2va_v1_bf16.safetensors",
+    "w": 1.0,
+    "w2": 1.0,
+    "enabled": true
+   }
+  ],
+  "dialogue": []
+ },
+ "_note_chains": "2026-11-22 文武戏双链：combat 三条（Combat/Motion/KinetiX），dialogue 只留 Motion_Repair。dialogue=[] 表示自动从 combat 链挑 Motion_Repair，强度用 dialogue_motion_w（默认 0.18，作者建议区间 0.15-0.2），二采再乘 0.7。幕标题写「武戏」「文戏」前缀直接定案；写 chains.dialogue 显式数组可完全覆盖自动降权。"
+}

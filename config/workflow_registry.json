@@ -1,0 +1,4021 @@
+{
+ "version": 1,
+ "product": "欧布布漫剧",
+ "note": "声明式工作流契约。所有易变的 ComfyUI 节点 ID 只出现在这里，代码里不再写死。改版工作流只改本文件。",
+ "profiles": {
+  "video.minimax_h3.reference": {
+   "kind": "video",
+   "mode": "reference",
+   "label": "H3 参考生视频（Ref2VA / 双模型二采）",
+   "file": "minimax_api_workflow.json",
+   "references": {
+    "image": {
+     "min": 0,
+     "max": 9
+    },
+    "video": {
+     "min": 0,
+     "max": 0
+    },
+    "audio": {
+     "min": 0,
+     "max": 0
+    }
+   },
+   "nodes": {
+    "115": "ResolutionSelector",
+    "119": "VAELoader",
+    "120": "VAELoader",
+    "121": "VAEDecodeAudio",
+    "122": "VAEDecode",
+    "123": "KSamplerSelect",
+    "124": "BasicScheduler",
+    "125": "SamplerCustomAdvanced",
+    "126": "BasicGuider",
+    "127": "UNETLoader",
+    "128": "CLIPLoader",
+    "129": "RandomNoise",
+    "131": "ComfyMathExpression",
+    "132": "PrimitiveFloat",
+    "137": "LoadImage",
+    "138": "PrimitiveStringMultiline",
+    "139": "LoadImage",
+    "146": "LoadImage",
+    "147": "LoadImage",
+    "162": "easy clearCacheAll",
+    "168": "VHS_VideoCombine",
+    "178": "EasyCache",
+    "186": "MiniMaxH3ReferenceToVideo",
+    "206": "INTConstant",
+    "207": "ReservedVRAMSetter",
+    "213": "ImageResizeKJv2",
+    "214": "ResolutionSelector",
+    "215": "INTConstant",
+    "216": "PT_H3ConcatAVLatent",
+    "219": "VAEEncode",
+    "221": "VAEEncodeAudio",
+    "222": "SamplerCustomAdvanced",
+    "223": "BasicScheduler",
+    "224": "KSamplerSelect",
+    "225": "VAEDecode",
+    "229": "ReservedVRAMSetter",
+    "231": "EasyCache",
+    "232": "BasicGuider",
+    "243": "INTConstant",
+    "286": "easy clearCacheAll",
+    "304": "ModelAttentionBackend",
+    "305": "ModelAttentionBackend",
+    "306": "UNETLoader",
+    "148": "LoadImage",
+    "149": "LoadImage",
+    "150": "LoadImage",
+    "151": "LoadImage",
+    "170": "LoadImage"
+   },
+   "soft_nodes": [
+    "178",
+    "231",
+    "162",
+    "286",
+    "207",
+    "229",
+    "304",
+    "305",
+    "213"
+   ],
+   "prompt": {
+    "preserve_all": true
+   },
+   "prompt_bindings": [
+    {
+     "node": "138",
+     "input": "value",
+     "source": "prompt"
+    }
+   ],
+   "parameter_bindings": [
+    {
+     "param": "duration",
+     "label": "时长（秒）",
+     "default": 5.0,
+     "targets": [
+      {
+       "node": "132",
+       "input": "value",
+       "cast": "float"
+      }
+     ]
+    },
+    {
+     "param": "resolution1",
+     "label": "一采分辨率 [比例, 百万像素]",
+     "default": [
+      "16:9 (Widescreen)",
+      0.6
+     ],
+     "targets": [
+      {
+       "node": "115",
+       "input": "aspect_ratio"
+      },
+      {
+       "node": "115",
+       "input": "megapixels",
+       "cast": "float"
+      }
+     ]
+    },
+    {
+     "param": "resolution2",
+     "label": "二采分辨率 [比例, 百万像素]",
+     "default": [
+      "16:9 (Widescreen)",
+      0.8
+     ],
+     "targets": [
+      {
+       "node": "214",
+       "input": "aspect_ratio"
+      },
+      {
+       "node": "214",
+       "input": "megapixels",
+       "cast": "float"
+      }
+     ]
+    },
+    {
+     "param": "steps1",
+     "label": "一采步数",
+     "default": 8,
+     "targets": [
+      {
+       "node": "206",
+       "input": "value",
+       "cast": "int"
+      }
+     ]
+    },
+    {
+     "param": "steps2",
+     "label": "二采步数",
+     "default": 6,
+     "targets": [
+      {
+       "node": "215",
+       "input": "value",
+       "cast": "int"
+      }
+     ]
+    },
+    {
+     "param": "denoise1",
+     "label": "一采重绘强度",
+     "default": 1.0,
+     "targets": [
+      {
+       "node": "124",
+       "input": "denoise",
+       "cast": "float"
+      }
+     ]
+    },
+    {
+     "param": "denoise2",
+     "label": "二采重绘强度",
+     "default": 0.2,
+     "targets": [
+      {
+       "node": "223",
+       "input": "denoise",
+       "cast": "float"
+      }
+     ]
+    },
+    {
+     "param": "short_edge",
+     "label": "素材短边",
+     "default": 608,
+     "targets": [
+      {
+       "node": "243",
+       "input": "value",
+       "cast": "int"
+      }
+     ]
+    },
+    {
+     "param": "seed",
+     "label": "种子（留空=复现 · ≤0=随机）",
+     "targets": [
+      {
+       "node": "129",
+       "input": "noise_seed",
+       "cast": "int"
+      }
+     ]
+    }
+   ],
+   "model_bindings": [
+    {
+     "param": "unet1",
+     "label": "一采主模型",
+     "targets": [
+      {
+       "node": "127",
+       "input": "unet_name"
+      }
+     ]
+    },
+    {
+     "param": "unet1_dtype",
+     "label": "一采权重精度",
+     "targets": [
+      {
+       "node": "127",
+       "input": "weight_dtype"
+      }
+     ]
+    },
+    {
+     "param": "unet2",
+     "label": "二采模型",
+     "targets": [
+      {
+       "node": "306",
+       "input": "unet_name"
+      }
+     ]
+    },
+    {
+     "param": "clip",
+     "label": "文本编码器",
+     "targets": [
+      {
+       "node": "128",
+       "input": "clip_name"
+      }
+     ]
+    },
+    {
+     "param": "clip_type",
+     "label": "编码器类型",
+     "targets": [
+      {
+       "node": "128",
+       "input": "type"
+      }
+     ]
+    },
+    {
+     "param": "vae_video",
+     "label": "视频 VAE",
+     "targets": [
+      {
+       "node": "119",
+       "input": "vae_name"
+      }
+     ]
+    },
+    {
+     "param": "vae_audio",
+     "label": "音频 VAE",
+     "targets": [
+      {
+       "node": "120",
+       "input": "vae_name"
+      }
+     ]
+    }
+   ],
+   "media": {
+    "image": {
+     "h3_input_template": "ref_images.ref_image_{i}",
+     "h3_node": "186",
+     "slots": [
+      {
+       "i": 0,
+       "load": "137",
+       "load_class": "LoadImage"
+      },
+      {
+       "i": 1,
+       "load": "139",
+       "load_class": "LoadImage"
+      },
+      {
+       "i": 2,
+       "load": "146",
+       "load_class": "LoadImage"
+      },
+      {
+       "i": 3,
+       "load": "147",
+       "load_class": "LoadImage"
+      },
+      {
+       "i": 4,
+       "load": "148",
+       "load_class": "LoadImage"
+      },
+      {
+       "i": 5,
+       "load": "149",
+       "load_class": "LoadImage"
+      },
+      {
+       "i": 6,
+       "load": "150",
+       "load_class": "LoadImage"
+      },
+      {
+       "i": 7,
+       "load": "151",
+       "load_class": "LoadImage"
+      },
+      {
+       "i": 8,
+       "load": "170",
+       "load_class": "LoadImage"
+      }
+     ]
+    }
+   },
+   "module_switches": [
+    "一采cache加速",
+    "二采cache加速",
+    "轻度省显存",
+    "KJ省显存"
+   ],
+   "output_nodes": [
+    "168"
+   ],
+   "output_prefix_input": "filename_prefix",
+   "output_prefix": "OBBComic/video",
+   "variants": {
+    "preview": {
+     "label": "极速预览（4 步单采）",
+     "note": "二采置 0 步跳过；数值待实测",
+     "parameters": {
+      "steps1": 4,
+      "steps2": 0,
+      "denoise2": 0.0
+     }
+    },
+    "normal": {
+     "label": "标准（当前实测默认）",
+     "note": "取自 2026-10-16 新版二采工作流内置实测值",
+     "parameters": {
+      "steps1": 8,
+      "steps2": 6,
+      "denoise2": 0.2
+     }
+    },
+    "refine": {
+     "label": "二采加强",
+     "note": "数值待实测校准确认",
+     "parameters": {
+      "denoise2": 0.3
+     }
+    },
+    "ultra": {
+     "label": "超清二采",
+     "note": "二采提到 0.9MP；数值待实测校准确认",
+     "parameters": {
+      "denoise2": 0.35,
+      "resolution2": [
+       "16:9 (Widescreen)",
+       0.9
+      ]
+     }
+    }
+   },
+   "requirements": {
+    "plugins": [
+     "comfyui-kjnodes",
+     "comfyui-videohelpersuite",
+     "comfyui-easy-use",
+     "comfyui-logicutils",
+     "ComfyUI-PT_H3ConcatAVLatent",
+     "ComfyUI-ReservedVRAM"
+    ]
+   },
+   "modules": [
+    {
+     "name": "一采cache加速",
+     "nodes": [
+      {
+       "id": "178",
+       "class_type": "EasyCache"
+      },
+      {
+       "id": "162",
+       "class_type": "easy clearCacheAll"
+      }
+     ]
+    },
+    {
+     "name": "二采cache加速",
+     "nodes": [
+      {
+       "id": "231",
+       "class_type": "EasyCache"
+      },
+      {
+       "id": "286",
+       "class_type": "easy clearCacheAll"
+      }
+     ]
+    },
+    {
+     "name": "轻度省显存",
+     "nodes": [
+      {
+       "id": "207",
+       "class_type": "ReservedVRAMSetter"
+      },
+      {
+       "id": "229",
+       "class_type": "ReservedVRAMSetter"
+      }
+     ]
+    },
+    {
+     "name": "KJ省显存",
+     "nodes": [
+      {
+       "id": "304",
+       "class_type": "ModelAttentionBackend"
+      },
+      {
+       "id": "305",
+       "class_type": "ModelAttentionBackend"
+      }
+     ]
+    }
+   ],
+   "single_pass": {
+    "first_pass_output": {
+     "id": "122",
+     "class_type": "VAEDecode"
+    },
+    "second_pass_only_nodes": [
+     {
+      "id": "168",
+      "class_type": "VHS_VideoCombine"
+     },
+     {
+      "id": "213",
+      "class_type": "ImageResizeKJv2"
+     },
+     {
+      "id": "214",
+      "class_type": "ResolutionSelector"
+     },
+     {
+      "id": "215",
+      "class_type": "INTConstant"
+     },
+     {
+      "id": "216",
+      "class_type": "PT_H3ConcatAVLatent"
+     },
+     {
+      "id": "219",
+      "class_type": "VAEEncode"
+     },
+     {
+      "id": "221",
+      "class_type": "VAEEncodeAudio"
+     },
+     {
+      "id": "222",
+      "class_type": "SamplerCustomAdvanced"
+     },
+     {
+      "id": "223",
+      "class_type": "BasicScheduler"
+     },
+     {
+      "id": "224",
+      "class_type": "KSamplerSelect"
+     },
+     {
+      "id": "225",
+      "class_type": "VAEDecode"
+     },
+     {
+      "id": "229",
+      "class_type": "ReservedVRAMSetter"
+     },
+     {
+      "id": "231",
+      "class_type": "EasyCache"
+     },
+     {
+      "id": "232",
+      "class_type": "BasicGuider"
+     },
+     {
+      "id": "286",
+      "class_type": "easy clearCacheAll"
+     },
+     {
+      "id": "305",
+      "class_type": "ModelAttentionBackend"
+     },
+     {
+      "id": "306",
+      "class_type": "UNETLoader"
+     }
+    ]
+   },
+   "node_roles": {
+    "h3_core": {
+     "id": "186",
+     "class_type": "MiniMaxH3ReferenceToVideo"
+    },
+    "prompt": {
+     "id": "138",
+     "class_type": "PrimitiveStringMultiline"
+    },
+    "duration": {
+     "id": "132",
+     "class_type": "PrimitiveFloat"
+    },
+    "duration_expr": {
+     "id": "131",
+     "class_type": "ComfyMathExpression"
+    },
+    "seed": {
+     "id": "129",
+     "class_type": "RandomNoise"
+    },
+    "res1": {
+     "id": "115",
+     "class_type": "ResolutionSelector"
+    },
+    "res2": {
+     "id": "214",
+     "class_type": "ResolutionSelector"
+    },
+    "steps1": {
+     "id": "206",
+     "class_type": "INTConstant"
+    },
+    "steps2": {
+     "id": "215",
+     "class_type": "INTConstant"
+    },
+    "denoise1": {
+     "id": "124",
+     "class_type": "BasicScheduler"
+    },
+    "denoise2": {
+     "id": "223",
+     "class_type": "BasicScheduler"
+    },
+    "short_edge": {
+     "id": "243",
+     "class_type": "INTConstant"
+    },
+    "unet1": {
+     "id": "127",
+     "class_type": "UNETLoader"
+    },
+    "unet2": {
+     "id": "306",
+     "class_type": "UNETLoader"
+    },
+    "clip": {
+     "id": "128",
+     "class_type": "CLIPLoader"
+    },
+    "vae_video": {
+     "id": "119",
+     "class_type": "VAELoader"
+    },
+    "vae_audio": {
+     "id": "120",
+     "class_type": "VAELoader"
+    },
+    "output": {
+     "id": "168",
+     "class_type": "VHS_VideoCombine"
+    },
+    "output_first_pass": {
+     "id": "122",
+     "class_type": "VAEDecode"
+    }
+   },
+   "contract_note": "modules / single_pass / node_roles 由 workflow_registry 校验；dual_workflow.py 运行时优先读本文件，读不到才回退到内置常量。"
+  },
+  "system.smoke": {
+   "kind": "system",
+   "mode": "smoke",
+   "label": "提交链路体检（不出图）",
+   "file": "workflows/system/smoke_api.json",
+   "references": {
+    "image": {
+     "min": 0,
+     "max": 0
+    },
+    "video": {
+     "min": 0,
+     "max": 0
+    },
+    "audio": {
+     "min": 0,
+     "max": 0
+    }
+   },
+   "nodes": {
+    "10": "PrimitiveInt",
+    "11": "PrimitiveInt",
+    "1": "EmptyImage",
+    "2": "SaveImage"
+   },
+   "prompt": {
+    "preserve_all": true
+   },
+   "prompt_bindings": [
+    {
+     "node": "2",
+     "input": "filename_prefix",
+     "source": "prompt"
+    }
+   ],
+   "parameter_bindings": [
+    {
+     "param": "smoke_w",
+     "label": "体检图宽",
+     "default": 64,
+     "targets": [
+      {
+       "node": "10",
+       "input": "value",
+       "cast": "int"
+      }
+     ]
+    },
+    {
+     "param": "smoke_h",
+     "label": "体检图高",
+     "default": 64,
+     "targets": [
+      {
+       "node": "11",
+       "input": "value",
+       "cast": "int"
+      }
+     ]
+    }
+   ],
+   "output_nodes": [
+    "2"
+   ],
+   "output_prefix_input": "filename_prefix",
+   "note": "EmptyImage→SaveImage，不加载模型、不占显存、秒级完成；用途是验证 取锁→上传→注入→提交→轮询→取消 全链路。UI 不显示。"
+  },
+  "image.krea2.text_to_image": {
+   "kind": "image",
+   "mode": "text_to_image",
+   "label": "文生图（krea2 turbo）",
+   "file": "workflows/img/krea2/image_api.json",
+   "references": {
+    "image": {
+     "min": 0,
+     "max": 0
+    }
+   },
+   "nodes": {
+    "27": "SaveImage",
+    "28": "KSampler",
+    "29": "EmptyLatentImage",
+    "30": "VAEDecode",
+    "31": "ConditioningZeroOut",
+    "34": "VAELoader",
+    "35": "Seed (rgthree)",
+    "36": "CLIPLoader",
+    "37": "UNETLoader",
+    "50": "PrimitiveStringMultiline",
+    "53": "CLIPTextEncode",
+    "55": "ResolutionSelector"
+   },
+   "prompt": {
+    "preserve_all": true
+   },
+   "prompt_bindings": [
+    {
+     "node": "53",
+     "input": "text",
+     "source": "prompt"
+    }
+   ],
+   "parameter_bindings": [
+    {
+     "param": "aspect_ratio",
+     "label": "生成比例",
+     "default": "9:16 (Portrait Widescreen)",
+     "targets": [
+      {
+       "node": "55",
+       "input": "aspect_ratio"
+      }
+     ]
+    },
+    {
+     "param": "megapixels",
+     "label": "清晰度（百万像素）",
+     "default": 1.2,
+     "targets": [
+      {
+       "node": "55",
+       "input": "megapixels",
+       "cast": "float"
+      }
+     ]
+    },
+    {
+     "param": "seed",
+     "label": "种子（留空=复现 · ≤0=随机）",
+     "default": -1,
+     "targets": [
+      {
+       "node": "28",
+       "input": "seed",
+       "cast": "int"
+      }
+     ]
+    }
+   ],
+   "model_bindings": [
+    {
+     "param": "unet",
+     "label": "主模型",
+     "targets": [
+      {
+       "node": "37",
+       "input": "unet_name"
+      }
+     ]
+    },
+    {
+     "param": "clip",
+     "label": "文本编码器",
+     "targets": [
+      {
+       "node": "36",
+       "input": "clip_name"
+      }
+     ]
+    },
+    {
+     "param": "vae",
+     "label": "VAE",
+     "targets": [
+      {
+       "node": "34",
+       "input": "vae_name"
+      }
+     ]
+    }
+   ],
+   "output_nodes": [
+    "27"
+   ],
+   "output_prefix_input": "filename_prefix",
+   "output_prefix": "OBBComic/image",
+   "requirements": {
+    "plugins": [
+     "rgthree-comfy"
+    ],
+    "models": [
+     "models/diffusion_models/krea2_turbo_int8_convrot.safetensors",
+     "models/text_encoders/qwen3vl_4b_fp8_scaled.safetensors",
+     "models/vae/qwen_image_vae.safetensors"
+    ]
+   },
+   "note": "源工作流带 krea2 风格外卡/选择器，会把用户提示词改写成固定风格；这里已摘掉，提示词直连 CLIPTextEncode。模型由 fp8 换成本机的 int8 量化版。"
+  },
+  "image.krea2.image_to_image": {
+   "kind": "image",
+   "mode": "image_to_image",
+   "label": "图生图（krea2 turbo）",
+   "file": "workflows/img/krea2/image_i2i_api.json",
+   "references": {
+    "image": {
+     "min": 1,
+     "max": 1
+    }
+   },
+   "nodes": {
+    "4": "SaveImage",
+    "5": "ImageScaleToTotalPixels",
+    "7": "LoadImage",
+    "8": "VAEEncode",
+    "9": "EmptySD3LatentImage",
+    "10": "VAELoader",
+    "11": "VAEDecode",
+    "12": "KSampler",
+    "13": "Krea2EditGroundedEncode",
+    "14": "Krea2EditModelPatch",
+    "15": "CLIPLoader",
+    "16": "GetImageSize+",
+    "17": "Krea2EditGroundedEncode",
+    "18": "PrimitiveStringMultiline",
+    "20": "Seed (rgthree)",
+    "21": "UNETLoader"
+   },
+   "prompt": {
+    "preserve_all": true
+   },
+   "prompt_bindings": [
+    {
+     "node": "17",
+     "input": "prompt",
+     "source": "prompt"
+    }
+   ],
+   "parameter_bindings": [
+    {
+     "param": "megapixels",
+     "label": "参考图缩放（百万像素）",
+     "default": 1.0,
+     "targets": [
+      {
+       "node": "5",
+       "input": "megapixels",
+       "cast": "float"
+      }
+     ]
+    },
+    {
+     "param": "ref_boost",
+     "label": "参考图还原度（推荐 2~6 · 越小越听提示词）",
+     "default": 3.0,
+     "targets": [
+      {
+       "node": "14",
+       "input": "ref_boost",
+       "cast": "float"
+      },
+      {
+       "node": "14",
+       "input": "ref_boost_a",
+       "cast": "float"
+      }
+     ],
+     "broadcast": true
+    },
+    {
+     "param": "seed",
+     "label": "种子（留空=复现 · ≤0=随机）",
+     "default": -1,
+     "targets": [
+      {
+       "node": "12",
+       "input": "seed",
+       "cast": "int"
+      }
+     ]
+    }
+   ],
+   "model_bindings": [
+    {
+     "param": "unet",
+     "label": "主模型",
+     "targets": [
+      {
+       "node": "21",
+       "input": "unet_name"
+      }
+     ]
+    },
+    {
+     "param": "clip",
+     "label": "文本编码器",
+     "targets": [
+      {
+       "node": "15",
+       "input": "clip_name"
+      }
+     ]
+    },
+    {
+     "param": "vae",
+     "label": "VAE",
+     "targets": [
+      {
+       "node": "10",
+       "input": "vae_name"
+      }
+     ]
+    }
+   ],
+   "media": {
+    "image": {
+     "h3_node": "7",
+     "input": "image",
+     "slots": [
+      {
+       "i": 0,
+       "load": "7"
+      }
+     ]
+    }
+   },
+   "output_nodes": [
+    "4"
+   ],
+   "output_prefix_input": "filename_prefix",
+   "output_prefix": "OBBComic/image_i2i",
+   "requirements": {
+    "plugins": [
+     "ComfyUI_essentials",
+     "comfyui-krea2edit",
+     "rgthree-comfy"
+    ],
+    "models": [
+     "models/diffusion_models/krea2_turbo_int8_convrot.safetensors",
+     "models/text_encoders/qwen3vl_4b_fp8_scaled.safetensors",
+     "models/vae/qwen_image_vae.safetensors",
+     "models/loras/krea2_identity_edit_v1_2_r128.safetensors"
+    ]
+   },
+   "note": "图生图 = **按指令改写画面**（如「让图中的人物手中握着一把剑」）。依赖 `krea2_identity_edit_v1_2` LoRA（r128 版，871 MB，官方称质量近似完整版）——**没它的话这条链路只会照抄原图、提示词完全无效**（2026-09-25 实测）。参数：参考图还原度 ref_boost 推荐 2~6（1=几乎复制原图，越小越听提示词）；步数 10、CFG 1.0、LoRA 强度 1.0；输出比例跟随参考图，建议 ≤2MP。LoRA 下载：https://hf-mirror.com/conradlocke/krea2-identity-edit（放 models\\loras\\，文件名见上面的依赖清单）"
+  },
+  "image.krea2.character": {
+   "kind": "image",
+   "mode": "character",
+   "label": "角色版·四视图（krea2）",
+   "file": "workflows/img/krea2/image_character_four_views_krea2_ref_api.json",
+   "references": {
+    "image": {
+     "min": 1,
+     "max": 1
+    }
+   },
+   "nodes": {
+    "1": "LoadImage",
+    "2": "ImageScaleToTotalPixels",
+    "3": "CLIPLoader",
+    "4": "VAELoader",
+    "5": "UNETLoader",
+    "6": "PrimitiveStringMultiline",
+    "7": "Krea2EditGroundedEncode",
+    "8": "Krea2EditGroundedEncode",
+    "9": "EmptySD3LatentImage",
+    "10": "Krea2EditModelPatch",
+    "11": "KSampler",
+    "12": "VAEDecode",
+    "13": "SaveImage",
+    "14": "VAEEncode",
+    "15": "LoraLoaderModelOnly"
+   },
+   "prompt": {
+    "preserve_all": true
+   },
+   "prompt_bindings": [
+    {
+     "node": "6",
+     "input": "value",
+     "source": "prompt"
+    }
+   ],
+   "parameter_bindings": [
+    {
+     "param": "width",
+     "label": "输出宽",
+     "default": 1600,
+     "targets": [
+      {
+       "node": "9",
+       "input": "width",
+       "cast": "int"
+      }
+     ]
+    },
+    {
+     "param": "height",
+     "label": "输出高",
+     "default": 1024,
+     "targets": [
+      {
+       "node": "9",
+       "input": "height",
+       "cast": "int"
+      }
+     ]
+    },
+    {
+     "param": "ref_megapixels",
+     "label": "参考图缩放（百万像素）",
+     "default": 1.0,
+     "targets": [
+      {
+       "node": "2",
+       "input": "megapixels",
+       "cast": "float"
+      }
+     ]
+    },
+    {
+     "param": "seed",
+     "label": "种子（留空=复现 · ≤0=随机）",
+     "default": 4419907745192335,
+     "targets": [
+      {
+       "node": "11",
+       "input": "seed",
+       "cast": "int"
+      }
+     ]
+    }
+   ],
+   "model_bindings": [
+    {
+     "param": "unet",
+     "label": "主模型",
+     "targets": [
+      {
+       "node": "5",
+       "input": "unet_name"
+      }
+     ]
+    },
+    {
+     "param": "clip",
+     "label": "文本编码器",
+     "targets": [
+      {
+       "node": "3",
+       "input": "clip_name"
+      }
+     ]
+    },
+    {
+     "param": "vae",
+     "label": "VAE",
+     "targets": [
+      {
+       "node": "4",
+       "input": "vae_name"
+      }
+     ]
+    },
+    {
+     "param": "lora",
+     "label": "四视图 LoRA",
+     "targets": [
+      {
+       "node": "15",
+       "input": "lora_name"
+      }
+     ]
+    }
+   ],
+   "media": {
+    "image": {
+     "h3_node": "1",
+     "input": "image",
+     "slots": [
+      {
+       "i": 0,
+       "load": "1"
+      }
+     ]
+    }
+   },
+   "output_nodes": [
+    "13"
+   ],
+   "output_prefix_input": "filename_prefix",
+   "output_prefix": "OBBComic/character",
+   "requirements": {
+    "plugins": [
+     "comfyui-krea2edit"
+    ],
+    "models": [
+     "models/diffusion_models/krea2_turbo_int8_convrot.safetensors",
+     "models/text_encoders/qwen3vl_4b_fp8_scaled.safetensors",
+     "models/vae/qwen_image_vae.safetensors",
+     "models/loras/krea2四视图lora.safetensors"
+    ]
+   },
+   "note": "LoRA 由 krea2_identity_edit 换成本机的「krea2四视图lora」—— 这条工作流本来就是出四视图，语义正好对上。"
+  },
+  "video.text_to_video": {
+   "kind": "video",
+   "mode": "text_to_video",
+   "label": "文生视频（H3 fl2va）",
+   "file": "workflows/video/minimax/obb_t2v_normal.json",
+   "references": {
+    "image": {
+     "min": 0,
+     "max": 0
+    }
+   },
+   "nodes": {
+    "92": "SaveVideo",
+    "115": "ResolutionSelector",
+    "119": "VAELoader",
+    "120": "VAELoader",
+    "121": "VAEDecodeAudio",
+    "122": "VAEDecode",
+    "123": "KSamplerSelect",
+    "124": "BasicScheduler",
+    "125": "SamplerCustomAdvanced",
+    "126": "BasicGuider",
+    "127": "UNETLoader",
+    "128": "CLIPLoader",
+    "129": "RandomNoise",
+    "130": "CreateVideo",
+    "131": "ComfyMathExpression",
+    "132": "PrimitiveFloat",
+    "136": "MiniMaxH3ImageToVideo",
+    "138": "PrimitiveStringMultiline"
+   },
+   "prompt": {
+    "preserve_all": true
+   },
+   "prompt_bindings": [
+    {
+     "node": "138",
+     "input": "value",
+     "source": "prompt"
+    }
+   ],
+   "parameter_bindings": [
+    {
+     "param": "duration",
+     "label": "时长（秒）",
+     "default": 5,
+     "targets": [
+      {
+       "node": "132",
+       "input": "value",
+       "cast": "float"
+      }
+     ]
+    },
+    {
+     "param": "resolution",
+     "label": "生成比例 [比例, 百万像素]",
+     "default": [
+      "16:9 (Widescreen)",
+      0.4
+     ],
+     "targets": [
+      {
+       "node": "115",
+       "input": "aspect_ratio"
+      },
+      {
+       "node": "115",
+       "input": "megapixels",
+       "cast": "float"
+      }
+     ]
+    },
+    {
+     "param": "steps",
+     "label": "采样步数",
+     "targets": [
+      {
+       "node": "124",
+       "input": "steps",
+       "cast": "int"
+      }
+     ],
+     "note": "留空 = 用该速度档工作流文件自带的值（四档的步数/种子本来就不同，别在这里写死）"
+    },
+    {
+     "param": "seed",
+     "label": "种子（留空=复现 · ≤0=随机）",
+     "targets": [
+      {
+       "node": "129",
+       "input": "noise_seed",
+       "cast": "int"
+      }
+     ],
+     "note": "留空 = 用该速度档工作流文件自带的值（四档的步数/种子本来就不同，别在这里写死）"
+    }
+   ],
+   "model_bindings": [
+    {
+     "param": "unet",
+     "label": "主模型",
+     "targets": [
+      {
+       "node": "127",
+       "input": "unet_name"
+      }
+     ]
+    },
+    {
+     "param": "clip",
+     "label": "文本编码器",
+     "targets": [
+      {
+       "node": "128",
+       "input": "clip_name"
+      }
+     ]
+    },
+    {
+     "param": "vae_video",
+     "label": "视频 VAE",
+     "targets": [
+      {
+       "node": "119",
+       "input": "vae_name"
+      }
+     ]
+    },
+    {
+     "param": "vae_audio",
+     "label": "音频 VAE",
+     "targets": [
+      {
+       "node": "120",
+       "input": "vae_name"
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "normal": {
+     "label": "普通（20 步）",
+     "file": "workflows/video/minimax/obb_t2v_normal.json",
+     "parameters": {}
+    },
+    "fast_refine": {
+     "label": "加速 + 二采",
+     "file": "workflows/video/minimax/obb_t2v_fast_refine.json",
+     "parameters": {}
+    },
+    "ultra_refine": {
+     "label": "超清二采",
+     "file": "workflows/video/minimax/obb_t2v_ultra_refine.json",
+     "parameters": {}
+    },
+    "preview_4step": {
+     "label": "极速预览（4 步）",
+     "file": "workflows/video/minimax/obb_t2v_preview_4step.json",
+     "parameters": {}
+    }
+   },
+   "output_nodes": [
+    "92"
+   ],
+   "output_prefix_input": "filename_prefix",
+   "output_prefix": "OBBComic/video",
+   "requirements": {
+    "plugins": [
+     "ComfyUI-Impact-Pack",
+     "ComfyUI-MiniMaxH3-Audio-T8",
+     "ComfyUI-SolAttn_triton"
+    ],
+    "models": [
+     "models/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+     "models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+     "models/vae/minimax_h3_video_vae_fp16.safetensors",
+     "models/vae/minimax_h3_audio_vae_fp32.safetensors",
+     "models/loras/minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors"
+    ]
+   },
+   "note": "由 fl2va 工作流派生。MiniMaxH3ImageToVideo 的 first_frame / last_frame 是可选输入 —— 文生视频不接、图生视频接首帧、首尾帧接两张。速度档对应 5 个独立工作流文件（少步 LoRA / 二采 / 极速预览）。 加速 LoRA 不通过绑定注入 —— 它已内嵌在 preview_4step 档的工作流文件里（normal/fast_refine/ultra_refine 三档本身不用 LoRA）。"
+  },
+  "video.image_to_video": {
+   "kind": "video",
+   "mode": "image_to_video",
+   "label": "图生视频（H3 fl2va）",
+   "file": "workflows/video/minimax/obb_i2v_normal.json",
+   "references": {
+    "image": {
+     "min": 1,
+     "max": 1
+    }
+   },
+   "nodes": {
+    "92": "SaveVideo",
+    "115": "ResolutionSelector",
+    "119": "VAELoader",
+    "120": "VAELoader",
+    "121": "VAEDecodeAudio",
+    "122": "VAEDecode",
+    "123": "KSamplerSelect",
+    "124": "BasicScheduler",
+    "125": "SamplerCustomAdvanced",
+    "126": "BasicGuider",
+    "127": "UNETLoader",
+    "128": "CLIPLoader",
+    "129": "RandomNoise",
+    "130": "CreateVideo",
+    "131": "ComfyMathExpression",
+    "132": "PrimitiveFloat",
+    "136": "MiniMaxH3ImageToVideo",
+    "138": "PrimitiveStringMultiline",
+    "900": "LoadImage"
+   },
+   "prompt": {
+    "preserve_all": true
+   },
+   "prompt_bindings": [
+    {
+     "node": "138",
+     "input": "value",
+     "source": "prompt"
+    }
+   ],
+   "parameter_bindings": [
+    {
+     "param": "duration",
+     "label": "时长（秒）",
+     "default": 5,
+     "targets": [
+      {
+       "node": "132",
+       "input": "value",
+       "cast": "float"
+      }
+     ]
+    },
+    {
+     "param": "resolution",
+     "label": "生成比例 [比例, 百万像素]",
+     "default": [
+      "16:9 (Widescreen)",
+      0.4
+     ],
+     "targets": [
+      {
+       "node": "115",
+       "input": "aspect_ratio"
+      },
+      {
+       "node": "115",
+       "input": "megapixels",
+       "cast": "float"
+      }
+     ]
+    },
+    {
+     "param": "steps",
+     "label": "采样步数",
+     "targets": [
+      {
+       "node": "124",
+       "input": "steps",
+       "cast": "int"
+      }
+     ],
+     "note": "留空 = 用该速度档工作流文件自带的值（四档的步数/种子本来就不同，别在这里写死）"
+    },
+    {
+     "param": "seed",
+     "label": "种子（留空=复现 · ≤0=随机）",
+     "targets": [
+      {
+       "node": "129",
+       "input": "noise_seed",
+       "cast": "int"
+      }
+     ],
+     "note": "留空 = 用该速度档工作流文件自带的值（四档的步数/种子本来就不同，别在这里写死）"
+    }
+   ],
+   "model_bindings": [
+    {
+     "param": "unet",
+     "label": "主模型",
+     "targets": [
+      {
+       "node": "127",
+       "input": "unet_name"
+      }
+     ]
+    },
+    {
+     "param": "clip",
+     "label": "文本编码器",
+     "targets": [
+      {
+       "node": "128",
+       "input": "clip_name"
+      }
+     ]
+    },
+    {
+     "param": "vae_video",
+     "label": "视频 VAE",
+     "targets": [
+      {
+       "node": "119",
+       "input": "vae_name"
+      }
+     ]
+    },
+    {
+     "param": "vae_audio",
+     "label": "音频 VAE",
+     "targets": [
+      {
+       "node": "120",
+       "input": "vae_name"
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "normal": {
+     "label": "普通（20 步）",
+     "file": "workflows/video/minimax/obb_i2v_normal.json",
+     "parameters": {}
+    },
+    "fast_refine": {
+     "label": "加速 + 二采",
+     "file": "workflows/video/minimax/obb_i2v_fast_refine.json",
+     "parameters": {}
+    },
+    "ultra_refine": {
+     "label": "超清二采",
+     "file": "workflows/video/minimax/obb_i2v_ultra_refine.json",
+     "parameters": {}
+    },
+    "preview_4step": {
+     "label": "极速预览（4 步）",
+     "file": "workflows/video/minimax/obb_i2v_preview_4step.json",
+     "parameters": {}
+    }
+   },
+   "output_nodes": [
+    "92"
+   ],
+   "output_prefix_input": "filename_prefix",
+   "output_prefix": "OBBComic/video",
+   "requirements": {
+    "plugins": [
+     "ComfyUI-Impact-Pack",
+     "ComfyUI-MiniMaxH3-Audio-T8",
+     "ComfyUI-SolAttn_triton"
+    ],
+    "models": [
+     "models/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+     "models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+     "models/vae/minimax_h3_video_vae_fp16.safetensors",
+     "models/vae/minimax_h3_audio_vae_fp32.safetensors",
+     "models/loras/minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors"
+    ]
+   },
+   "note": "由 fl2va 工作流派生。MiniMaxH3ImageToVideo 的 first_frame / last_frame 是可选输入 —— 文生视频不接、图生视频接首帧、首尾帧接两张。速度档对应 5 个独立工作流文件（少步 LoRA / 二采 / 极速预览）。 加速 LoRA 不通过绑定注入 —— 它已内嵌在 preview_4step 档的工作流文件里（normal/fast_refine/ultra_refine 三档本身不用 LoRA）。",
+   "media": {
+    "image": {
+     "h3_node": "136",
+     "slots": [
+      {
+       "i": 0,
+       "load": "900",
+       "h3_input": "first_frame"
+      }
+     ]
+    }
+   }
+  },
+  "video.first_last_frame": {
+   "kind": "video",
+   "mode": "first_last_frame",
+   "label": "首尾帧（H3 fl2va）",
+   "file": "workflows/video/minimax/obb_fl2v_normal.json",
+   "references": {
+    "image": {
+     "min": 2,
+     "max": 2
+    }
+   },
+   "nodes": {
+    "92": "SaveVideo",
+    "115": "ResolutionSelector",
+    "119": "VAELoader",
+    "120": "VAELoader",
+    "121": "VAEDecodeAudio",
+    "122": "VAEDecode",
+    "123": "KSamplerSelect",
+    "124": "BasicScheduler",
+    "125": "SamplerCustomAdvanced",
+    "126": "BasicGuider",
+    "127": "UNETLoader",
+    "128": "CLIPLoader",
+    "129": "RandomNoise",
+    "130": "CreateVideo",
+    "131": "ComfyMathExpression",
+    "132": "PrimitiveFloat",
+    "136": "MiniMaxH3ImageToVideo",
+    "138": "PrimitiveStringMultiline",
+    "900": "LoadImage",
+    "901": "LoadImage"
+   },
+   "prompt": {
+    "preserve_all": true
+   },
+   "prompt_bindings": [
+    {
+     "node": "138",
+     "input": "value",
+     "source": "prompt"
+    }
+   ],
+   "parameter_bindings": [
+    {
+     "param": "duration",
+     "label": "时长（秒）",
+     "default": 5,
+     "targets": [
+      {
+       "node": "132",
+       "input": "value",
+       "cast": "float"
+      }
+     ]
+    },
+    {
+     "param": "resolution",
+     "label": "生成比例 [比例, 百万像素]",
+     "default": [
+      "16:9 (Widescreen)",
+      0.4
+     ],
+     "targets": [
+      {
+       "node": "115",
+       "input": "aspect_ratio"
+      },
+      {
+       "node": "115",
+       "input": "megapixels",
+       "cast": "float"
+      }
+     ]
+    },
+    {
+     "param": "steps",
+     "label": "采样步数",
+     "targets": [
+      {
+       "node": "124",
+       "input": "steps",
+       "cast": "int"
+      }
+     ],
+     "note": "留空 = 用该速度档工作流文件自带的值（四档的步数/种子本来就不同，别在这里写死）"
+    },
+    {
+     "param": "seed",
+     "label": "种子（留空=复现 · ≤0=随机）",
+     "targets": [
+      {
+       "node": "129",
+       "input": "noise_seed",
+       "cast": "int"
+      }
+     ],
+     "note": "留空 = 用该速度档工作流文件自带的值（四档的步数/种子本来就不同，别在这里写死）"
+    }
+   ],
+   "model_bindings": [
+    {
+     "param": "unet",
+     "label": "主模型",
+     "targets": [
+      {
+       "node": "127",
+       "input": "unet_name"
+      }
+     ]
+    },
+    {
+     "param": "clip",
+     "label": "文本编码器",
+     "targets": [
+      {
+       "node": "128",
+       "input": "clip_name"
+      }
+     ]
+    },
+    {
+     "param": "vae_video",
+     "label": "视频 VAE",
+     "targets": [
+      {
+       "node": "119",
+       "input": "vae_name"
+      }
+     ]
+    },
+    {
+     "param": "vae_audio",
+     "label": "音频 VAE",
+     "targets": [
+      {
+       "node": "120",
+       "input": "vae_name"
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "normal": {
+     "label": "普通（20 步）",
+     "file": "workflows/video/minimax/obb_fl2v_normal.json",
+     "parameters": {}
+    },
+    "fast_refine": {
+     "label": "加速 + 二采",
+     "file": "workflows/video/minimax/obb_fl2v_fast_refine.json",
+     "parameters": {}
+    },
+    "ultra_refine": {
+     "label": "超清二采",
+     "file": "workflows/video/minimax/obb_fl2v_ultra_refine.json",
+     "parameters": {}
+    },
+    "preview_4step": {
+     "label": "极速预览（4 步）",
+     "file": "workflows/video/minimax/obb_fl2v_preview_4step.json",
+     "parameters": {}
+    }
+   },
+   "output_nodes": [
+    "92"
+   ],
+   "output_prefix_input": "filename_prefix",
+   "output_prefix": "OBBComic/video",
+   "requirements": {
+    "plugins": [
+     "ComfyUI-Impact-Pack",
+     "ComfyUI-MiniMaxH3-Audio-T8",
+     "ComfyUI-SolAttn_triton"
+    ],
+    "models": [
+     "models/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+     "models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+     "models/vae/minimax_h3_video_vae_fp16.safetensors",
+     "models/vae/minimax_h3_audio_vae_fp32.safetensors",
+     "models/loras/minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors"
+    ]
+   },
+   "note": "由 fl2va 工作流派生。MiniMaxH3ImageToVideo 的 first_frame / last_frame 是可选输入 —— 文生视频不接、图生视频接首帧、首尾帧接两张。速度档对应 5 个独立工作流文件（少步 LoRA / 二采 / 极速预览）。 加速 LoRA 不通过绑定注入 —— 它已内嵌在 preview_4step 档的工作流文件里（normal/fast_refine/ultra_refine 三档本身不用 LoRA）。",
+   "media": {
+    "image": {
+     "h3_node": "136",
+     "slots": [
+      {
+       "i": 0,
+       "load": "900",
+       "h3_input": "first_frame"
+      },
+      {
+       "i": 1,
+       "load": "901",
+       "h3_input": "last_frame"
+      }
+     ]
+    }
+   }
+  },
+  "image.krea2.storyboard_4": {
+   "kind": "image",
+   "mode": "storyboard_4",
+   "label": "四宫格分镜（krea2）",
+   "file": "workflows/img/krea2/storyboard_4_api.json",
+   "references": {
+    "image": {
+     "min": 2,
+     "max": 2
+    }
+   },
+   "nodes": {
+    "1": "VAELoader",
+    "2": "CLIPLoader",
+    "3": "UNETLoader",
+    "5": "LoadImage",
+    "6": "ImageScaleToTotalPixels",
+    "7": "LoadImage",
+    "8": "ImageScaleToTotalPixels",
+    "9": "VAEEncode",
+    "10": "VAEEncode",
+    "11": "EmptySD3LatentImage",
+    "12": "Krea2EditModelPatch",
+    "13": "Krea2EditGroundedEncode",
+    "20": "Krea2EditGroundedEncode",
+    "21": "Krea2EditGroundedEncode",
+    "22": "Krea2EditGroundedEncode",
+    "23": "Krea2EditGroundedEncode",
+    "24": "KSampler",
+    "25": "KSampler",
+    "26": "KSampler",
+    "27": "KSampler",
+    "28": "VAEDecode",
+    "29": "VAEDecode",
+    "30": "VAEDecode",
+    "31": "VAEDecode",
+    "32": "SaveImage",
+    "34": "SaveImage",
+    "36": "SaveImage",
+    "38": "SaveImage",
+    "40": "EmptyImage",
+    "41": "ImageCompositeMasked",
+    "42": "ImageCompositeMasked",
+    "43": "ImageCompositeMasked",
+    "44": "ImageCompositeMasked",
+    "45": "SaveImage"
+   },
+   "prompt": {
+    "preserve_all": true
+   },
+   "prompt_bindings": [
+    {
+     "node": "20",
+     "input": "prompt",
+     "source": "prompt"
+    }
+   ],
+   "parameter_bindings": [
+    {
+     "param": "shot2",
+     "label": "第 2 格提示词",
+     "default": "",
+     "targets": [
+      {
+       "node": "21",
+       "input": "prompt"
+      }
+     ]
+    },
+    {
+     "param": "shot3",
+     "label": "第 3 格提示词",
+     "default": "",
+     "targets": [
+      {
+       "node": "22",
+       "input": "prompt"
+      }
+     ]
+    },
+    {
+     "param": "shot4",
+     "label": "第 4 格提示词",
+     "default": "",
+     "targets": [
+      {
+       "node": "23",
+       "input": "prompt"
+      }
+     ]
+    },
+    {
+     "param": "negative",
+     "label": "负向提示词",
+     "default": "text, watermark, logo, collage, split frame, blurry",
+     "targets": [
+      {
+       "node": "13",
+       "input": "prompt"
+      }
+     ]
+    },
+    {
+     "param": "width",
+     "label": "单格宽",
+     "default": 1024,
+     "targets": [
+      {
+       "node": "11",
+       "input": "width",
+       "cast": "int"
+      }
+     ]
+    },
+    {
+     "param": "height",
+     "label": "单格高",
+     "default": 768,
+     "targets": [
+      {
+       "node": "11",
+       "input": "height",
+       "cast": "int"
+      }
+     ]
+    },
+    {
+     "param": "steps",
+     "label": "采样步数",
+     "default": 10,
+     "targets": [
+      {
+       "node": "24",
+       "input": "steps",
+       "cast": "int"
+      }
+     ]
+    },
+    {
+     "param": "seed",
+     "label": "起始种子（留空=复现 · ≤0=随机 · 四格依次+1）",
+     "default": 123450,
+     "targets": [
+      {
+       "node": "24",
+       "input": "seed",
+       "cast": "int"
+      }
+     ]
+    },
+    {
+     "param": "ref_boost",
+     "label": "人物参考锁定强度（2~6，越高越贴参考；>10 易崩）",
+     "default": 4.0,
+     "targets": [
+      {
+       "node": "12",
+       "input": "ref_boost",
+       "cast": "float"
+      }
+     ]
+    }
+   ],
+   "model_bindings": [
+    {
+     "param": "unet",
+     "label": "主模型",
+     "targets": [
+      {
+       "node": "3",
+       "input": "unet_name"
+      }
+     ]
+    },
+    {
+     "param": "clip",
+     "label": "文本编码器",
+     "targets": [
+      {
+       "node": "2",
+       "input": "clip_name"
+      }
+     ]
+    },
+    {
+     "param": "vae",
+     "label": "VAE",
+     "targets": [
+      {
+       "node": "1",
+       "input": "vae_name"
+      }
+     ]
+    }
+   ],
+   "media": {
+    "image": {
+     "h3_node": "9",
+     "slots": [
+      {
+       "i": 0,
+       "load": "5",
+       "h3_input": "source_latent"
+      },
+      {
+       "i": 1,
+       "load": "7",
+       "h3_input": "source_latent_b"
+      }
+     ]
+    }
+   },
+   "output_nodes": [
+    "32",
+    "34",
+    "36",
+    "38",
+    "45"
+   ],
+   "output_prefix_input": "filename_prefix",
+   "output_prefix": "OBBComic/storyboard",
+   "requirements": {
+    "plugins": [
+     "comfyui-krea2edit"
+    ],
+    "models": [
+     "models/diffusion_models/krea2_turbo_int8_convrot.safetensors",
+     "models/text_encoders/qwen3vl_4b_fp8_scaled.safetensors",
+     "models/vae/qwen_image_vae.safetensors"
+    ]
+   },
+   "note": "2 张参考图（场景 + 双人同框）→ 四个镜头各出一张 → 自动拼成 2×2 网格。主提示词给第 1 格，另三格用 shot2/shot3/shot4 参数。已接入 krea2_identity_edit_v1_2_r128 LoRA（人物换场景身份保持），ref_boost 默认 4（检查器可调）。另有 qwen 版（workflows/img/qwen/storyboard_4_api.json），本机未安装其模型。"
+  },
+  "music.create": {
+   "kind": "music",
+   "mode": "create",
+   "label": "音乐创作（MiniMax Music3）",
+   "file": "workflows/sound/minimax_music3_api.json",
+   "references": {
+    "image": {
+     "min": 0,
+     "max": 0
+    },
+    "video": {
+     "min": 0,
+     "max": 0
+    },
+    "audio": {
+     "min": 0,
+     "max": 0
+    }
+   },
+   "nodes": {
+    "1": "UNETLoader",
+    "2": "CLIPLoader",
+    "3": "VAELoader",
+    "4": "MiniMaxMusic3TextEncode",
+    "5": "ConditioningZeroOut",
+    "6": "EmptyMiniMaxMusic3LatentAudio",
+    "7": "KSampler",
+    "8": "VAEDecodeAudioTiled",
+    "9": "SaveAudio"
+   },
+   "prompt": {
+    "preserve_all": true
+   },
+   "prompt_bindings": [
+    {
+     "node": "4",
+     "input": "caption",
+     "source": "prompt",
+     "prefix_params": [
+      "__music_style_text",
+      "__music_singer_text",
+      "__music_texture_text"
+     ]
+    }
+   ],
+   "parameter_bindings": [
+    {
+     "param": "lyrics",
+     "label": "歌词",
+     "targets": [
+      {
+       "node": "4",
+       "input": "lyrics"
+      }
+     ]
+    },
+    {
+     "param": "max_duration",
+     "label": "时长上限（秒）",
+     "default": 120,
+     "targets": [
+      {
+       "node": "4",
+       "input": "max_duration",
+       "cast": "float"
+      }
+     ]
+    },
+    {
+     "param": "seed",
+     "label": "种子（留空=复现 · ≤0=随机）",
+     "default": 0,
+     "targets": [
+      {
+       "node": "4",
+       "input": "seed",
+       "cast": "int"
+      },
+      {
+       "node": "7",
+       "input": "seed",
+       "cast": "int"
+      }
+     ],
+     "broadcast": true,
+     "note": "同一值同时写入文本编码器与采样器两处（broadcast）。"
+    },
+    {
+     "param": "steps",
+     "label": "采样步数",
+     "default": 30,
+     "targets": [
+      {
+       "node": "7",
+       "input": "steps",
+       "cast": "int"
+      }
+     ]
+    },
+    {
+     "param": "cfg_scale",
+     "label": "文本引导强度",
+     "default": 1.7,
+     "targets": [
+      {
+       "node": "4",
+       "input": "cfg_scale",
+       "cast": "float"
+      },
+      {
+       "node": "7",
+       "input": "cfg",
+       "cast": "float"
+      }
+     ],
+     "broadcast": true,
+     "note": "同一值同时写入文本编码器与采样器两处（broadcast）。"
+    }
+   ],
+   "model_bindings": [
+    {
+     "param": "unet",
+     "label": "主模型（DiT）",
+     "targets": [
+      {
+       "node": "1",
+       "input": "unet_name"
+      }
+     ]
+    },
+    {
+     "param": "clip",
+     "label": "文本编码器",
+     "targets": [
+      {
+       "node": "2",
+       "input": "clip_name"
+      }
+     ]
+    },
+    {
+     "param": "vae",
+     "label": "VAE",
+     "targets": [
+      {
+       "node": "3",
+       "input": "vae_name"
+      }
+     ]
+    }
+   ],
+   "output_nodes": [
+    "9"
+   ],
+   "output_prefix_input": "filename_prefix",
+   "output_prefix": "MediaGateway/music",
+   "requirements": {
+    "plugins": [],
+    "models": [
+     "models/diffusion_models/minimax_music3_dit_int8_convrot.safetensors",
+     "models/text_encoders/minimax_music3_text_encoder_pruned_int8_convrot.safetensors",
+     "models/vae/minimax_music3_dav.safetensors"
+    ]
+   },
+   "note": "MiniMax Music3。caption = 风格 + 演唱者 + 音色 + 用户描述（前三项由界面下拉的英文文案自动拼装）；lyrics 单独注入。3 个模型已装齐，两条音乐模式可直接用（2026-09-24）。"
+  },
+  "tts.preset": {
+   "kind": "tts",
+   "mode": "preset",
+   "label": "旁白音色（内置预设，一键出）",
+   "file": "workflows/sound/h3speech/speech_describe_api.json",
+   "references": {
+    "audio": {
+     "min": 0,
+     "max": 0
+    }
+   },
+   "nodes": {
+    "1": "UNETLoader",
+    "2": "CLIPLoader",
+    "3": "VAELoader",
+    "4": "VAELoader",
+    "5": "MiniMaxH3VoiceProfileT8",
+    "6": "MiniMaxH3SpeechPlanT8",
+    "7": "MiniMaxH3SpeechStudioT8",
+    "8": "SaveAudio"
+   },
+   "prompt": {
+    "preserve_all": true
+   },
+   "prompt_bindings": [
+    {
+     "node": "6",
+     "input": "text",
+     "source": "prompt"
+    }
+   ],
+   "parameter_bindings": [
+    {
+     "param": "voice_desc",
+     "label": "声音描述",
+     "default": "an adult female narrator with a warm, steady mid-low voice, clear standard Mandarin diction, calm restrained emotion, and natural human micro-pauses",
+     "targets": [
+      {
+       "node": "5",
+       "input": "voice_description"
+      }
+     ],
+     "note": "本模式内置了一个成熟旁白音色；如需改动可覆盖"
+    },
+    {
+     "param": "language",
+     "label": "语言",
+     "targets": [
+      {
+       "node": "5",
+       "input": "language"
+      },
+      {
+       "node": "6",
+       "input": "language"
+      }
+     ],
+     "broadcast": true
+    },
+    {
+     "param": "emotion",
+     "label": "情绪",
+     "targets": [
+      {
+       "node": "6",
+       "input": "emotion"
+      }
+     ],
+     "note": "自由文本，如 neutral / gentle / tender / sad / excited"
+    },
+    {
+     "param": "render_seconds",
+     "label": "时长（秒）",
+     "targets": [
+      {
+       "node": "7",
+       "input": "render_seconds",
+       "cast": "float"
+      }
+     ],
+     "note": "H3 语音生成窗口；语音规划会控制实际长度"
+    },
+    {
+     "param": "steps",
+     "label": "采样步数",
+     "targets": [
+      {
+       "node": "7",
+       "input": "steps",
+       "cast": "int"
+      }
+     ],
+     "note": "留空 = 用文件自带值（20 步）"
+    },
+    {
+     "param": "seed",
+     "label": "种子（留空=复现 · ≤0=随机）",
+     "targets": [
+      {
+       "node": "7",
+       "input": "seed",
+       "cast": "int"
+      }
+     ],
+     "note": "留空 = 用文件自带的固定种子"
+    },
+    {
+     "param": "acting_direction",
+     "label": "表演风格",
+     "targets": [
+      {
+       "node": "6",
+       "input": "acting_direction"
+      }
+     ]
+    },
+    {
+     "param": "emotion_intensity",
+     "label": "情绪强度",
+     "targets": [
+      {
+       "node": "6",
+       "input": "emotion_intensity",
+       "cast": "float"
+      }
+     ]
+    }
+   ],
+   "model_bindings": [
+    {
+     "param": "unet",
+     "label": "主模型",
+     "targets": [
+      {
+       "node": "1",
+       "input": "unet_name"
+      }
+     ]
+    },
+    {
+     "param": "clip",
+     "label": "文本编码器",
+     "targets": [
+      {
+       "node": "2",
+       "input": "clip_name"
+      }
+     ]
+    },
+    {
+     "param": "vae_video",
+     "label": "视频 VAE",
+     "targets": [
+      {
+       "node": "3",
+       "input": "vae_name"
+      }
+     ]
+    },
+    {
+     "param": "vae_audio",
+     "label": "音频 VAE",
+     "targets": [
+      {
+       "node": "4",
+       "input": "vae_name"
+      }
+     ]
+    }
+   ],
+   "note": "H3 原生语音（MiniMax H3 Audio T8），复用本机已有的 H3 主模型 / Qwen3VL 文本编码器 / 音频 VAE，零额外模型下载。ASR 校验与说话人相似度因未装模型而关闭（verify_mode=off）。 本模式无需填写描述，直接用内置旁白音色。",
+   "requirements": {
+    "plugins": [
+     "ComfyUI-MiniMaxH3-Audio-T8"
+    ]
+   }
+  },
+  "tts.describe": {
+   "kind": "tts",
+   "mode": "describe",
+   "label": "声音描述（自由设计音色）",
+   "file": "workflows/sound/h3speech/speech_describe_api.json",
+   "references": {
+    "audio": {
+     "min": 0,
+     "max": 0
+    }
+   },
+   "nodes": {
+    "1": "UNETLoader",
+    "2": "CLIPLoader",
+    "3": "VAELoader",
+    "4": "VAELoader",
+    "5": "MiniMaxH3VoiceProfileT8",
+    "6": "MiniMaxH3SpeechPlanT8",
+    "7": "MiniMaxH3SpeechStudioT8",
+    "8": "SaveAudio"
+   },
+   "prompt": {
+    "preserve_all": true
+   },
+   "prompt_bindings": [
+    {
+     "node": "6",
+     "input": "text",
+     "source": "prompt"
+    }
+   ],
+   "parameter_bindings": [
+    {
+     "param": "voice_desc",
+     "label": "声音描述",
+     "targets": [
+      {
+       "node": "5",
+       "input": "voice_description"
+      }
+     ],
+     "note": "自由文本，描述想要的音色；留空则用文件内置描述"
+    },
+    {
+     "param": "language",
+     "label": "语言",
+     "targets": [
+      {
+       "node": "5",
+       "input": "language"
+      },
+      {
+       "node": "6",
+       "input": "language"
+      }
+     ],
+     "broadcast": true
+    },
+    {
+     "param": "emotion",
+     "label": "情绪",
+     "targets": [
+      {
+       "node": "6",
+       "input": "emotion"
+      }
+     ],
+     "note": "自由文本，如 neutral / gentle / tender / sad / excited"
+    },
+    {
+     "param": "render_seconds",
+     "label": "时长（秒）",
+     "targets": [
+      {
+       "node": "7",
+       "input": "render_seconds",
+       "cast": "float"
+      }
+     ],
+     "note": "H3 语音生成窗口；语音规划会控制实际长度"
+    },
+    {
+     "param": "steps",
+     "label": "采样步数",
+     "targets": [
+      {
+       "node": "7",
+       "input": "steps",
+       "cast": "int"
+      }
+     ],
+     "note": "留空 = 用文件自带值（20 步）"
+    },
+    {
+     "param": "seed",
+     "label": "种子（留空=复现 · ≤0=随机）",
+     "targets": [
+      {
+       "node": "7",
+       "input": "seed",
+       "cast": "int"
+      }
+     ],
+     "note": "留空 = 用文件自带的固定种子"
+    },
+    {
+     "param": "acting_direction",
+     "label": "表演风格",
+     "targets": [
+      {
+       "node": "6",
+       "input": "acting_direction"
+      }
+     ]
+    },
+    {
+     "param": "emotion_intensity",
+     "label": "情绪强度",
+     "targets": [
+      {
+       "node": "6",
+       "input": "emotion_intensity",
+       "cast": "float"
+      }
+     ]
+    }
+   ],
+   "model_bindings": [
+    {
+     "param": "unet",
+     "label": "主模型",
+     "targets": [
+      {
+       "node": "1",
+       "input": "unet_name"
+      }
+     ]
+    },
+    {
+     "param": "clip",
+     "label": "文本编码器",
+     "targets": [
+      {
+       "node": "2",
+       "input": "clip_name"
+      }
+     ]
+    },
+    {
+     "param": "vae_video",
+     "label": "视频 VAE",
+     "targets": [
+      {
+       "node": "3",
+       "input": "vae_name"
+      }
+     ]
+    },
+    {
+     "param": "vae_audio",
+     "label": "音频 VAE",
+     "targets": [
+      {
+       "node": "4",
+       "input": "vae_name"
+      }
+     ]
+    }
+   ],
+   "note": "H3 原生语音（MiniMax H3 Audio T8），复用本机已有的 H3 主模型 / Qwen3VL 文本编码器 / 音频 VAE，零额外模型下载。ASR 校验与说话人相似度因未装模型而关闭（verify_mode=off）。 用文字描述想要的音色（voice_description）。",
+   "requirements": {
+    "plugins": [
+     "ComfyUI-MiniMaxH3-Audio-T8"
+    ]
+   }
+  },
+  "tts.clone": {
+   "kind": "tts",
+   "mode": "clone",
+   "label": "声音克隆（参考音频复刻）",
+   "file": "workflows/sound/h3speech/speech_clone_api.json",
+   "references": {
+    "audio": {
+     "min": 1,
+     "max": 1
+    }
+   },
+   "nodes": {
+    "1": "UNETLoader",
+    "2": "CLIPLoader",
+    "3": "VAELoader",
+    "4": "VAELoader",
+    "5": "LoadAudio",
+    "6": "MiniMaxH3VoiceProfileT8",
+    "7": "MiniMaxH3SpeechPlanT8",
+    "8": "MiniMaxH3SpeechStudioT8",
+    "9": "SaveAudio"
+   },
+   "prompt": {
+    "preserve_all": true
+   },
+   "prompt_bindings": [
+    {
+     "node": "7",
+     "input": "text",
+     "source": "prompt"
+    }
+   ],
+   "parameter_bindings": [
+    {
+     "param": "language",
+     "label": "语言",
+     "broadcast": true,
+     "targets": [
+      {
+       "node": "6",
+       "input": "language"
+      },
+      {
+       "node": "7",
+       "input": "language"
+      }
+     ]
+    },
+    {
+     "param": "emotion",
+     "label": "情绪",
+     "targets": [
+      {
+       "node": "7",
+       "input": "emotion"
+      }
+     ],
+     "note": "自由文本，如 neutral / gentle / tender / sad / excited"
+    },
+    {
+     "param": "render_seconds",
+     "label": "时长（秒）",
+     "targets": [
+      {
+       "node": "8",
+       "input": "render_seconds",
+       "cast": "float"
+      }
+     ]
+    },
+    {
+     "param": "steps",
+     "label": "采样步数",
+     "targets": [
+      {
+       "node": "8",
+       "input": "steps",
+       "cast": "int"
+      }
+     ]
+    },
+    {
+     "param": "seed",
+     "label": "种子（留空=复现 · ≤0=随机）",
+     "targets": [
+      {
+       "node": "8",
+       "input": "seed",
+       "cast": "int"
+      }
+     ]
+    },
+    {
+     "param": "acting_direction",
+     "label": "表演风格",
+     "targets": [
+      {
+       "node": "7",
+       "input": "acting_direction"
+      }
+     ]
+    },
+    {
+     "param": "emotion_intensity",
+     "label": "情绪强度",
+     "targets": [
+      {
+       "node": "7",
+       "input": "emotion_intensity",
+       "cast": "float"
+      }
+     ]
+    }
+   ],
+   "model_bindings": [
+    {
+     "param": "unet",
+     "label": "主模型",
+     "targets": [
+      {
+       "node": "1",
+       "input": "unet_name"
+      }
+     ]
+    },
+    {
+     "param": "clip",
+     "label": "文本编码器",
+     "targets": [
+      {
+       "node": "2",
+       "input": "clip_name"
+      }
+     ]
+    },
+    {
+     "param": "vae_video",
+     "label": "视频 VAE",
+     "targets": [
+      {
+       "node": "3",
+       "input": "vae_name"
+      }
+     ]
+    },
+    {
+     "param": "vae_audio",
+     "label": "音频 VAE",
+     "targets": [
+      {
+       "node": "4",
+       "input": "vae_name"
+      }
+     ]
+    }
+   ],
+   "media": {
+    "audio": {
+     "slots": [
+      {
+       "i": 0,
+       "load": "5",
+       "load_class": "LoadAudio"
+      }
+     ],
+     "h3_node": "6",
+     "h3_input_template": "reference_audio"
+    }
+   },
+   "note": "H3 原生语音（MiniMax H3 Audio T8），复用本机已有的 H3 主模型 / Qwen3VL 文本编码器 / 音频 VAE，零额外模型下载。ASR 校验与说话人相似度因未装模型而关闭（verify_mode=off）。 上传一段参考音频（建议 5–15 秒、干净人声），H3 按该音色复刻。",
+   "requirements": {
+    "plugins": [
+     "ComfyUI-MiniMaxH3-Audio-T8"
+    ]
+   }
+  },
+  "music.preset": {
+   "kind": "music",
+   "mode": "preset",
+   "label": "音乐预设（只需歌词）",
+   "file": "workflows/sound/minimax_music3_api.json",
+   "references": {
+    "image": {
+     "min": 0,
+     "max": 0
+    },
+    "video": {
+     "min": 0,
+     "max": 0
+    },
+    "audio": {
+     "min": 0,
+     "max": 0
+    }
+   },
+   "nodes": {
+    "1": "UNETLoader",
+    "2": "CLIPLoader",
+    "3": "VAELoader",
+    "4": "MiniMaxMusic3TextEncode",
+    "5": "ConditioningZeroOut",
+    "6": "EmptyMiniMaxMusic3LatentAudio",
+    "7": "KSampler",
+    "8": "VAEDecodeAudioTiled",
+    "9": "SaveAudio"
+   },
+   "prompt": {
+    "preserve_all": true
+   },
+   "prompt_bindings": [
+    {
+     "node": "4",
+     "input": "caption",
+     "source": "prompt",
+     "prefix_params": [
+      "__music_style_text",
+      "__music_singer_text",
+      "__music_texture_text"
+     ]
+    }
+   ],
+   "parameter_bindings": [
+    {
+     "param": "lyrics",
+     "label": "歌词",
+     "targets": [
+      {
+       "node": "4",
+       "input": "lyrics"
+      }
+     ]
+    },
+    {
+     "param": "max_duration",
+     "label": "时长上限（秒）",
+     "default": 120,
+     "targets": [
+      {
+       "node": "4",
+       "input": "max_duration",
+       "cast": "float"
+      }
+     ]
+    },
+    {
+     "param": "seed",
+     "label": "种子（留空=复现 · ≤0=随机）",
+     "default": 0,
+     "targets": [
+      {
+       "node": "4",
+       "input": "seed",
+       "cast": "int"
+      },
+      {
+       "node": "7",
+       "input": "seed",
+       "cast": "int"
+      }
+     ],
+     "broadcast": true,
+     "note": "同一值同时写入文本编码器与采样器两处（broadcast）。"
+    },
+    {
+     "param": "steps",
+     "label": "采样步数",
+     "default": 30,
+     "targets": [
+      {
+       "node": "7",
+       "input": "steps",
+       "cast": "int"
+      }
+     ]
+    },
+    {
+     "param": "cfg_scale",
+     "label": "文本引导强度",
+     "default": 1.7,
+     "targets": [
+      {
+       "node": "4",
+       "input": "cfg_scale",
+       "cast": "float"
+      },
+      {
+       "node": "7",
+       "input": "cfg",
+       "cast": "float"
+      }
+     ],
+     "broadcast": true,
+     "note": "同一值同时写入文本编码器与采样器两处（broadcast）。"
+    }
+   ],
+   "model_bindings": [
+    {
+     "param": "unet",
+     "label": "主模型（DiT）",
+     "targets": [
+      {
+       "node": "1",
+       "input": "unet_name"
+      }
+     ]
+    },
+    {
+     "param": "clip",
+     "label": "文本编码器",
+     "targets": [
+      {
+       "node": "2",
+       "input": "clip_name"
+      }
+     ]
+    },
+    {
+     "param": "vae",
+     "label": "VAE",
+     "targets": [
+      {
+       "node": "3",
+       "input": "vae_name"
+      }
+     ]
+    }
+   ],
+   "output_nodes": [
+    "9"
+   ],
+   "output_prefix_input": "filename_prefix",
+   "output_prefix": "MediaGateway/music",
+   "requirements": {
+    "plugins": [],
+    "models": [
+     "models/diffusion_models/minimax_music3_dit_int8_convrot.safetensors",
+     "models/text_encoders/minimax_music3_text_encoder_pruned_int8_convrot.safetensors",
+     "models/vae/minimax_music3_dav.safetensors"
+    ]
+   },
+   "note": "MiniMax Music3 预设模式：**只需填歌词**，音乐描述由「风格 / 演唱者 / 音色」三个下拉的英文文案自动拼装；提示词框变为可选，留空即可。（对照参考实现 preset 模式的语义：不要要求用户填已经在下拉里选过的东西。）"
+  }
+ },
+ "catalog": {
+  "version": 1,
+  "note": "四类生成能力的声明式目录：UI 完全据此渲染，前端零硬编码。内置参考实现把参数轴硬编码在前端，我们把它们搬进注册表。",
+  "axes": {
+   "model": {
+    "label": "模型",
+    "type": "dynamic",
+    "from": "UNETLoader.unet_name",
+    "functional": true,
+    "note": "候选值由 ComfyUI /object_info 实时下发，不是前端写死"
+   },
+   "aspect_ratio": {
+    "label": "生成比例",
+    "type": "combo",
+    "options": [
+     "1:1 (Square)",
+     "2:3 (Portrait Photo)",
+     "3:2 (Photo)",
+     "3:4 (Portrait Standard)",
+     "4:3 (Standard)",
+     "9:16 (Portrait Widescreen)",
+     "16:9 (Widescreen)",
+     "21:9 (Ultrawide)"
+    ],
+    "default": "16:9 (Widescreen)",
+    "functional": true,
+    "note": "取自本机 ResolutionSelector 节点的真实选项"
+   },
+   "megapixels": {
+    "label": "清晰度",
+    "type": "float",
+    "min": 0.1,
+    "max": 16.0,
+    "step": 0.1,
+    "default": 0.4,
+    "functional": true,
+    "note": "ComfyUI 原生口径：1.0MP ≈ 1024×1024（节点 tooltip 原话）。预设档位 0.4/0.6/0.9/2.0 尚未逐一实测校准"
+   },
+   "duration": {
+    "label": "时长（秒）",
+    "type": "float",
+    "min": 5,
+    "max": 15,
+    "step": 1,
+    "default": 5,
+    "functional": true,
+    "note": "写秒数即可；节点 131 的表达式自动换算帧数并对齐 17 帧"
+   },
+   "speed": {
+    "label": "生成速度",
+    "type": "variant",
+    "functional": true,
+    "note": "用参数变体表达（preview/normal/refine/ultra），**不换工作流文件**。内置参考实现是 5 档速度 = 5 份不同 JSON，维护成本高一个数量级"
+   },
+   "lora": {
+    "label": "加速 LoRA",
+    "type": "dynamic",
+    "from": "LoraLoaderModelOnly.lora_name",
+    "functional": true
+   },
+   "seed": {
+    "label": "种子（留空=复现 · ≤0=随机）",
+    "type": "int",
+    "functional": true,
+    "note": "留空 = 用工作流文件里自带的那个固定种子（结果可复现）· 填 0 或负数 = 每次真随机 · 填正整数 = 固定该种子。四格分镜模式会把该值当起始种子、四格依次 +1。",
+    "auto": true
+   },
+   "style": {
+    "label": "风格",
+    "type": "text",
+    "functional": true,
+    "note": "内置参考实现用前端 style_library 拼英文 prompt；我们直接写进提示词，不设预设库（不限定风格 = 用户自己写）"
+   },
+   "auto_fit": {
+    "label": "自适应",
+    "type": "bool",
+    "functional": false,
+    "note": "🔴 内置参考实现的「自适应」只是图片分辨率下拉里 value=768 的标签，完全不读参考图尺寸。我们不复制这个假控件"
+   },
+   "speaker_preset": {
+    "label": "人物预设",
+    "type": "combo",
+    "options": [
+     "Vivian（中文年轻女声）",
+     "Serena（中文温柔女声）",
+     "Uncle_Fu（中文低音男声）",
+     "Dylan（北京话男声）",
+     "Eric（四川话男声）",
+     "Ryan（英文节奏男声）",
+     "Aiden（英文阳光男声）",
+     "Ono_Anna（日语女声）",
+     "Sohee（韩语女声）"
+    ],
+    "functional": false,
+    "note": "🔴 已弃用：那 9 个是 Qwen3-TTS CustomVoice 的内置音色，而 Qwen3-TTS 因 transformers 降级风险已永久禁用。H3 原生语音没有预设音色列表，只有「文字描述」与「参考音频」两种路径。"
+   },
+   "voice_desc": {
+    "label": "声音描述",
+    "type": "text",
+    "functional": true,
+    "note": "走 Qwen3 VoiceDesign 的 instruct 字段，真实可用 建议用英文写（H3 音色描述对英文更稳）：音色年龄 / 性别 / 音区 / 语速 / 情绪 / 录音距离。",
+    "multiline": true
+   },
+   "gender": {
+    "label": "男女音色",
+    "type": "combo",
+    "options": [
+     "女声",
+     "男声"
+    ],
+    "functional": false,
+    "note": "🔴 已弃用：H3 音色由 voice_description / 参考音频决定，没有独立的性别字段。"
+   },
+   "music_style": {
+    "label": "音乐风格",
+    "type": "combo",
+    "options": [
+     "流行｜pop",
+     "国风｜chinese",
+     "摇滚｜rock",
+     "民谣｜folk",
+     "R&B｜rnb",
+     "电子｜electronic",
+     "说唱｜rap",
+     "爵士｜jazz",
+     "电影感｜cinematic",
+     "治愈｜healing"
+    ],
+    "options_detail": [
+     {
+      "code": "pop",
+      "label": "流行",
+      "zh": "现代流行乐，副歌鲜明，制作精致，主歌与副歌结构清晰，情绪推进自然。",
+      "en": "Contemporary pop with a memorable chorus, polished production, balanced verse-chorus structure, and clear emotional progression."
+     },
+     {
+      "code": "chinese",
+      "label": "国风",
+      "zh": "现代国风流行，融合古筝、竹笛和电影感弦乐，旋律优雅。",
+      "en": "Modern Chinese-style pop blending guzheng, bamboo flute, and cinematic strings with an elegant pentatonic melody."
+     },
+     {
+      "code": "rock",
+      "label": "摇滚",
+      "zh": "现代摇滚，现场鼓组、有力电吉他、强动态和具有号召力的副歌。",
+      "en": "Modern rock with driving live drums, energetic electric guitars, strong dynamics, and an anthemic chorus."
+     },
+     {
+      "code": "folk",
+      "label": "民谣",
+      "zh": "亲密自然的原声民谣，吉他、克制打击乐和温暖叙事。",
+      "en": "Intimate acoustic folk with natural guitar, restrained percussion, warm storytelling, and an organic live-room feel."
+     },
+     {
+      "code": "rnb",
+      "label": "R&B",
+      "zh": "现代R&B，律动顺滑，旋律表达细腻，和声丰富。",
+      "en": "Contemporary R&B with a smooth groove, expressive melodic phrasing, rich harmony, and tasteful atmospheric production."
+     },
+     {
+      "code": "electronic",
+      "label": "电子",
+      "zh": "现代电子流行，合成器层次清晰，舞曲节拍稳定，音色持续演化。",
+      "en": "Modern electronic pop with precise synth layers, a controlled dance pulse, evolving texture, and a powerful hook."
+     },
+     {
+      "code": "rap",
+      "label": "说唱",
+      "zh": "现代嘻哈，节奏表达自信，鼓和低频有力，歌词清楚。",
+      "en": "Modern hip-hop with a confident rhythmic flow, punchy drums, deep bass, clear lyrical delivery, and a strong recurring hook."
+     },
+     {
+      "code": "jazz",
+      "label": "爵士",
+      "zh": "现代爵士，钢琴、低音提琴、刷鼓和富有层次的和声。",
+      "en": "Contemporary jazz with expressive piano, upright bass, brushed drums, sophisticated harmony, and relaxed live interplay."
+     },
+     {
+      "code": "cinematic",
+      "label": "电影感",
+      "zh": "电影感歌曲编排，配器逐步发展，弦乐与深沉打击乐推动叙事。",
+      "en": "Cinematic song arrangement with evolving orchestration, emotional strings, deep percussion, and a dramatic narrative arc."
+     },
+     {
+      "code": "healing",
+      "label": "治愈",
+      "zh": "温柔治愈流行，柔和钢琴、原声质感和舒缓积极的情绪。",
+      "en": "Gentle healing pop with soft piano, acoustic textures, subtle percussion, and a calm uplifting emotional tone."
+     }
+    ],
+    "default": "流行｜pop",
+    "functional": true,
+    "note": "已接入：选中后取其英文文案拼进 caption 前缀（api/gateway.py 按 options_detail 翻译 → 注入器 prefix_params）"
+   },
+   "music_singer": {
+    "label": "演唱者",
+    "type": "combo",
+    "options": [
+     "女声",
+     "男声"
+    ],
+    "options_detail": [
+     {
+      "code": "female",
+      "label": "女声",
+      "en": "Lead vocal: adult female singer with controlled expression, natural pronunciation, and stable pitch."
+     },
+     {
+      "code": "male",
+      "label": "男声",
+      "en": "Lead vocal: adult male singer with controlled expression, natural pronunciation, and stable pitch."
+     }
+    ],
+    "default": "女声",
+    "functional": true,
+    "note": "已接入：选中后取其英文文案拼进 caption 前缀（api/gateway.py 按 options_detail 翻译 → 注入器 prefix_params）"
+   },
+   "music_texture": {
+    "label": "音色",
+    "type": "combo",
+    "options": [
+     "自然",
+     "烟嗓",
+     "清亮",
+     "磁性",
+     "甜美",
+     "低沉",
+     "力量感",
+     "空灵",
+     "温暖"
+    ],
+    "options_detail": [
+     {
+      "code": "natural",
+      "label": "自然",
+      "zh": "自然均衡的音色，咬字清晰，不刻意修饰。",
+      "en": "Natural, balanced vocal timbre with minimal affectation and clear diction."
+     },
+     {
+      "code": "smoky",
+      "label": "烟嗓",
+      "zh": "带适度沙感和情绪重量的烟嗓，保持清楚，不粗粝刺耳。",
+      "en": "A textured smoky voice with tasteful rasp, emotional weight, and clear intelligibility; never harsh or damaged."
+     },
+     {
+      "code": "clear",
+      "label": "清亮",
+      "zh": "明亮清澈，泛音干净，转音灵活，咬字清楚。",
+      "en": "A bright, clear vocal timbre with clean upper harmonics, agile phrasing, and crisp diction."
+     },
+     {
+      "code": "magnetic",
+      "label": "磁性",
+      "zh": "温暖磁性的中低音，共鸣丰富，表达自信亲密。",
+      "en": "A warm magnetic mid-low voice with rich resonance, confident phrasing, and intimate presence."
+     },
+     {
+      "code": "sweet",
+      "label": "甜美",
+      "zh": "年轻甜美但不过度幼态，表达轻盈自然。",
+      "en": "A youthful sweet vocal color with a gentle smile, light delivery, and no exaggerated childish tone."
+     },
+     {
+      "code": "deep",
+      "label": "低沉",
+      "zh": "低沉稳重，胸腔共鸣充分，情绪克制，吐字清楚。",
+      "en": "A deep, grounded vocal timbre with restrained emotion, full chest resonance, and clear articulation."
+     },
+     {
+      "code": "powerful",
+      "label": "力量感",
+      "zh": "气息支撑扎实，声音有穿透力，高潮强烈但受控。",
+      "en": "A powerful vocal performance with firm breath support, strong projection, and controlled climactic intensity."
+     },
+     {
+      "code": "ethereal",
+      "label": "空灵",
+      "zh": "轻盈空灵，空间感明显，梦幻但保持可懂度。",
+      "en": "An airy ethereal vocal timbre with soft resonance, spacious phrasing, and a dreamlike but intelligible presence."
+     },
+     {
+      "code": "warm",
+      "label": "温暖",
+      "zh": "温暖柔和，音色圆润，情绪真诚，具有贴近感。",
+      "en": "A warm, gentle vocal timbre with rounded tone, sincere emotion, and close conversational presence."
+     }
+    ],
+    "default": "自然",
+    "functional": true,
+    "note": "已接入：选中后取其英文文案拼进 caption 前缀（api/gateway.py 按 options_detail 翻译 → 注入器 prefix_params）"
+   },
+   "lyrics": {
+    "label": "歌词",
+    "type": "text",
+    "functional": true,
+    "note": "绑定到节点 4 的 lyrics 输入；音乐模式下 prompt 与歌词双栏"
+   },
+   "steps": {
+    "label": "采样步数",
+    "type": "int",
+    "min": 1,
+    "max": 60,
+    "step": 1,
+    "functional": true,
+    "auto": true,
+    "note": "留空 = 用所选速度档文件自带的值（极速档 4 步 / 普通档 20 步）"
+   },
+   "width": {
+    "label": "输出宽",
+    "type": "int",
+    "min": 256,
+    "max": 4096,
+    "step": 32,
+    "functional": true
+   },
+   "height": {
+    "label": "输出高",
+    "type": "int",
+    "min": 256,
+    "max": 4096,
+    "step": 32,
+    "functional": true
+   },
+   "negative": {
+    "label": "负向提示词",
+    "type": "text",
+    "functional": true
+   },
+   "prompt": {
+    "label": "提示词",
+    "type": "text",
+    "functional": true
+   },
+   "shot2": {
+    "label": "第 2 格提示词",
+    "type": "text",
+    "default": "",
+    "functional": true
+   },
+   "shot3": {
+    "label": "第 3 格提示词",
+    "type": "text",
+    "default": "",
+    "functional": true
+   },
+   "shot4": {
+    "label": "第 4 格提示词",
+    "type": "text",
+    "default": "",
+    "functional": true
+   },
+   "unet": {
+    "label": "主模型",
+    "type": "dynamic",
+    "functional": true,
+    "from": "UNETLoader.unet_name"
+   },
+   "clip": {
+    "label": "文本编码器",
+    "type": "dynamic",
+    "functional": true,
+    "from": "CLIPLoader.clip_name"
+   },
+   "vae": {
+    "label": "VAE",
+    "type": "dynamic",
+    "functional": true,
+    "from": "VAELoader.vae_name"
+   },
+   "ref_megapixels": {
+    "label": "参考图缩放（百万像素）",
+    "type": "float",
+    "min": 0.1,
+    "max": 4.0,
+    "step": 0.1,
+    "default": 1.0,
+    "functional": true
+   },
+   "resolution1": {
+    "label": "一采分辨率 [比例, 百万像素]",
+    "type": "pair",
+    "options": [
+     "1:1 (Square)",
+     "2:3 (Portrait Photo)",
+     "3:2 (Photo)",
+     "3:4 (Portrait Standard)",
+     "4:3 (Standard)",
+     "9:16 (Portrait Widescreen)",
+     "16:9 (Widescreen)",
+     "21:9 (Ultrawide)"
+    ],
+    "min": 0.1,
+    "max": 16.0,
+    "step": 0.1,
+    "default": [
+     "16:9 (Widescreen)",
+     0.6
+    ],
+    "functional": true,
+    "note": "复合参数：[生成比例, 清晰度（百万像素）]"
+   },
+   "resolution2": {
+    "label": "二采分辨率 [比例, 百万像素]",
+    "type": "pair",
+    "options": [
+     "1:1 (Square)",
+     "2:3 (Portrait Photo)",
+     "3:2 (Photo)",
+     "3:4 (Portrait Standard)",
+     "4:3 (Standard)",
+     "9:16 (Portrait Widescreen)",
+     "16:9 (Widescreen)",
+     "21:9 (Ultrawide)"
+    ],
+    "min": 0.1,
+    "max": 16.0,
+    "step": 0.1,
+    "default": [
+     "16:9 (Widescreen)",
+     0.8
+    ],
+    "functional": true,
+    "note": "复合参数：[生成比例, 清晰度（百万像素）]"
+   },
+   "steps1": {
+    "label": "一采步数",
+    "type": "int",
+    "min": 0,
+    "max": 60,
+    "step": 1,
+    "default": 8,
+    "functional": true
+   },
+   "steps2": {
+    "label": "二采步数",
+    "type": "int",
+    "min": 0,
+    "max": 60,
+    "step": 1,
+    "default": 6,
+    "functional": true
+   },
+   "denoise1": {
+    "label": "一采重绘强度",
+    "type": "float",
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.05,
+    "default": 1.0,
+    "functional": true
+   },
+   "denoise2": {
+    "label": "二采重绘强度",
+    "type": "float",
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.05,
+    "default": 0.2,
+    "functional": true
+   },
+   "short_edge": {
+    "label": "素材短边",
+    "type": "int",
+    "min": 256,
+    "max": 2048,
+    "step": 64,
+    "default": 608,
+    "functional": true
+   },
+   "unet1": {
+    "label": "一采主模型",
+    "type": "dynamic",
+    "from": "UNETLoader.unet_name",
+    "functional": true
+   },
+   "unet1_dtype": {
+    "label": "一采权重精度",
+    "type": "combo",
+    "options": [
+     "default",
+     "fp8_e4m3fn",
+     "fp8_e5m2"
+    ],
+    "default": "default",
+    "functional": true
+   },
+   "unet2": {
+    "label": "二采模型",
+    "type": "dynamic",
+    "from": "UNETLoader.unet_name",
+    "functional": true
+   },
+   "clip_type": {
+    "label": "编码器类型",
+    "type": "combo",
+    "options": [
+     "minimax",
+     "krea2",
+     "qwen_image",
+     "stable_diffusion"
+    ],
+    "default": "minimax",
+    "functional": true,
+    "note": "必须与所用文本编码器匹配"
+   },
+   "vae_video": {
+    "label": "视频 VAE",
+    "type": "dynamic",
+    "functional": true,
+    "from": "VAELoader.vae_name"
+   },
+   "vae_audio": {
+    "label": "音频 VAE",
+    "type": "dynamic",
+    "functional": true,
+    "from": "VAELoader.vae_name"
+   },
+   "resolution": {
+    "label": "生成比例 [比例, 百万像素]",
+    "type": "pair",
+    "options": [
+     "1:1 (Square)",
+     "2:3 (Portrait Photo)",
+     "3:2 (Photo)",
+     "3:4 (Portrait Standard)",
+     "4:3 (Standard)",
+     "9:16 (Portrait Widescreen)",
+     "16:9 (Widescreen)",
+     "21:9 (Ultrawide)"
+    ],
+    "min": 0.1,
+    "max": 16.0,
+    "step": 0.1,
+    "default": [
+     "16:9 (Widescreen)",
+     0.4
+    ],
+    "functional": true,
+    "note": "复合参数：[生成比例, 清晰度（百万像素）]"
+   },
+   "smoke_w": {
+    "label": "体检图宽",
+    "type": "int",
+    "default": 64,
+    "functional": true
+   },
+   "smoke_h": {
+    "label": "体检图高",
+    "type": "int",
+    "default": 64,
+    "functional": true
+   },
+   "unet2_dtype": {
+    "label": "二采权重精度",
+    "type": "combo",
+    "options": [
+     "default",
+     "fp8_e4m3fn",
+     "fp8_e5m2"
+    ],
+    "default": "default",
+    "functional": true
+   },
+   "lora_name": {
+    "label": "加速 LoRA",
+    "type": "dynamic",
+    "from": "LoraLoaderModelOnly.lora_name",
+    "functional": true
+   },
+   "lora_debug_name": {
+    "label": "调试 LoRA",
+    "type": "dynamic",
+    "from": "LoraLoaderModelOnly.lora_name",
+    "functional": true
+   },
+   "lora_strength": {
+    "label": "LoRA 强度",
+    "type": "float",
+    "min": 0.0,
+    "max": 2.0,
+    "step": 0.05,
+    "default": 1.0,
+    "functional": true
+   },
+   "lora_debug_strength": {
+    "label": "调试 LoRA 强度",
+    "type": "float",
+    "min": 0.0,
+    "max": 2.0,
+    "step": 0.05,
+    "default": 1.0,
+    "functional": true
+   },
+   "max_duration": {
+    "label": "时长上限（秒）",
+    "type": "float",
+    "min": 10,
+    "max": 240,
+    "step": 5,
+    "default": 120,
+    "functional": true,
+    "note": "Music3 的 max_duration：模型自回归生成长度上限，实际长度由歌词与描述决定。"
+   },
+   "language": {
+    "label": "语言",
+    "type": "combo",
+    "options": [
+     "Chinese",
+     "English",
+     "Japanese",
+     "Korean",
+     "Spanish",
+     "French",
+     "German",
+     "Italian",
+     "Portuguese",
+     "Russian",
+     "Arabic"
+    ],
+    "default": "Chinese",
+    "functional": true,
+    "note": "取值来自 H3 语音节点的真实 language 选项（11 种）"
+   },
+   "emotion": {
+    "label": "情绪",
+    "type": "text",
+    "default": "",
+    "functional": true,
+    "note": "H3 SpeechPlan 的 emotion 是自由文本：neutral / gentle / tender / sad / excited 等"
+   },
+   "render_seconds": {
+    "label": "时长（秒）",
+    "type": "float",
+    "min": 5.17,
+    "max": 30,
+    "step": 0.1,
+    "default": 10,
+    "functional": true,
+    "note": "H3 语音生成窗口（SpeechStudio.render_seconds）。下限 5.17 秒是**节点硬要求**（对齐 ComfyUI /object_info；此前写 2，界面允许填 5 而提交必失败）。审计：tools/audit_axis_bounds.py"
+   },
+   "cfg_scale": {
+    "label": "贴合度（CFG）",
+    "type": "float",
+    "min": 1.0,
+    "max": 5.0,
+    "step": 0.1,
+    "default": 1.7,
+    "functional": true,
+    "note": "Music3 的 cfg_scale，同时写入文本编码器与采样器（broadcast）"
+   },
+   "acting_direction": {
+    "label": "表演风格",
+    "type": "combo",
+    "default": "natural, sincere, restrained everyday delivery with clear articulation",
+    "functional": true,
+    "options": [
+     "natural, sincere, restrained everyday delivery with clear articulation",
+     "warm, gentle, intimate delivery with soft articulation",
+     "bright, lively, enthusiastic delivery with crisp articulation",
+     "urgent, tense, high-energy delivery with clipped articulation",
+     "cold, flat, detached delivery with minimal inflection",
+     "sad, soft, tearful delivery with slow phrasing",
+     "calm storyteller narration with measured pace and clear articulation",
+     "whispering, breathy, close-mic delivery"
+    ],
+    "note": "表演风格。选项值会**原样写进**语音计划；第一条 = 模板默认（自然克制日常口语）。依次为：自然克制 / 温柔亲近 / 明亮活泼 / 急促紧张 / 冷淡平直 / 悲伤轻柔 / 旁白叙述 / 耳语"
+   },
+   "emotion_intensity": {
+    "label": "情绪强度",
+    "type": "float",
+    "default": 0.6,
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "functional": true,
+    "note": "0 = 克制，1 = 强烈（模板默认 0.6）"
+   }
+  },
+  "kinds": [
+   {
+    "kind": "image",
+    "label": "图片生成",
+    "modes": [
+     {
+      "mode": "text_to_image",
+      "label": "文生图",
+      "profile": "image.krea2.text_to_image",
+      "source": "内置",
+      "file": "workflows/img/krea2/image_api.json",
+      "axes": [
+       "aspect_ratio",
+       "megapixels",
+       "seed",
+       "unet",
+       "clip",
+       "vae"
+      ],
+      "refs": {
+       "image": [
+        0,
+        0
+       ]
+      },
+      "requirements": {
+       "plugins": [
+        "rgthree-comfy"
+       ]
+      }
+     },
+     {
+      "mode": "image_to_image",
+      "label": "图生图",
+      "profile": "image.krea2.image_to_image",
+      "source": "内置",
+      "file": "workflows/img/krea2/image_i2i_api.json",
+      "axes": [
+       "megapixels",
+       "seed",
+       "unet",
+       "clip",
+       "vae"
+      ],
+      "refs": {
+       "image": [
+        1,
+        1
+       ]
+      },
+      "requirements": {
+       "plugins": [
+        "ComfyUI_essentials",
+        "comfyui-krea2edit",
+        "rgthree-comfy"
+       ]
+      }
+     },
+     {
+      "mode": "character",
+      "label": "角色版",
+      "profile": "image.krea2.character",
+      "source": "内置",
+      "file": "workflows/img/krea2/image_character_four_views_krea2_ref_api.json",
+      "axes": [
+       "width",
+       "height",
+       "ref_megapixels",
+       "seed",
+       "unet",
+       "clip",
+       "vae",
+       "lora"
+      ],
+      "refs": {
+       "image": [
+        1,
+        1
+       ]
+      },
+      "requirements": {
+       "plugins": [
+        "comfyui-krea2edit"
+       ]
+      }
+     },
+     {
+      "mode": "storyboard_4",
+      "label": "四宫格分镜",
+      "profile": "image.krea2.storyboard_4",
+      "source": "内置",
+      "file": "workflows/img/krea2/storyboard_4_api.json",
+      "axes": [
+       "shot2",
+       "shot3",
+       "shot4",
+       "negative",
+       "width",
+       "height",
+       "steps",
+       "seed",
+       "unet",
+       "clip",
+       "vae"
+      ],
+      "refs": {
+       "image": [
+        2,
+        2
+       ]
+      },
+      "requirements": {
+       "plugins": [
+        "comfyui-krea2edit"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "kind": "video",
+    "label": "视频生成",
+    "modes": [
+     {
+      "mode": "reference",
+      "label": "全能参考",
+      "profile": "video.minimax_h3.reference",
+      "source": "内置",
+      "file": "minimax_api_workflow.json",
+      "refs": {
+       "image": [
+        0,
+        9
+       ],
+       "video": [
+        0,
+        0
+       ],
+       "audio": [
+        0,
+        0
+       ]
+      },
+      "axes": [
+       "duration",
+       "resolution1",
+       "resolution2",
+       "steps1",
+       "steps2",
+       "denoise1",
+       "denoise2",
+       "short_edge",
+       "seed",
+       "unet1",
+       "unet1_dtype",
+       "unet2",
+       "clip",
+       "clip_type",
+       "vae_video",
+       "vae_audio"
+      ],
+      "note": "本地实测 48/48 节点类可用；纯图片参考（9 图位），不接视频/音频参考（本工作流真实拓扑）",
+      "requirements": {
+       "plugins": [
+        "comfyui-kjnodes",
+        "comfyui-videohelpersuite",
+        "comfyui-easy-use",
+        "comfyui-logicutils",
+        "ComfyUI-PT_H3ConcatAVLatent",
+        "ComfyUI-ReservedVRAM"
+       ]
+      }
+     },
+     {
+      "mode": "text_to_video",
+      "label": "文生视频",
+      "profile": "video.text_to_video",
+      "source": "内置",
+      "file": "workflows/video/minimax/obb_t2v_normal.json",
+      "axes": [
+       "duration",
+       "resolution",
+       "steps",
+       "seed",
+       "unet",
+       "clip",
+       "vae_video",
+       "vae_audio"
+      ],
+      "refs": {
+       "image": [
+        0,
+        0
+       ]
+      },
+      "variants": {
+       "normal": {
+        "label": "普通（20 步）",
+        "file": "workflows/video/minimax/obb_t2v_normal.json"
+       },
+       "fast_refine": {
+        "label": "加速 + 二采",
+        "file": "workflows/video/minimax/obb_t2v_fast_refine.json"
+       },
+       "ultra_refine": {
+        "label": "超清二采",
+        "file": "workflows/video/minimax/obb_t2v_ultra_refine.json"
+       },
+       "preview_4step": {
+        "label": "极速预览（4 步）",
+        "file": "workflows/video/minimax/obb_t2v_preview_4step.json"
+       }
+      },
+      "requirements": {
+       "plugins": [
+        "ComfyUI-Impact-Pack",
+        "ComfyUI-MiniMaxH3-Audio-T8",
+        "ComfyUI-SolAttn_triton"
+       ]
+      }
+     },
+     {
+      "mode": "image_to_video",
+      "label": "图生视频",
+      "profile": "video.image_to_video",
+      "source": "内置",
+      "file": "workflows/video/minimax/obb_i2v_normal.json",
+      "axes": [
+       "duration",
+       "resolution",
+       "steps",
+       "seed",
+       "unet",
+       "clip",
+       "vae_video",
+       "vae_audio"
+      ],
+      "refs": {
+       "image": [
+        1,
+        1
+       ]
+      },
+      "variants": {
+       "normal": {
+        "label": "普通（20 步）",
+        "file": "workflows/video/minimax/obb_i2v_normal.json"
+       },
+       "fast_refine": {
+        "label": "加速 + 二采",
+        "file": "workflows/video/minimax/obb_i2v_fast_refine.json"
+       },
+       "ultra_refine": {
+        "label": "超清二采",
+        "file": "workflows/video/minimax/obb_i2v_ultra_refine.json"
+       },
+       "preview_4step": {
+        "label": "极速预览（4 步）",
+        "file": "workflows/video/minimax/obb_i2v_preview_4step.json"
+       }
+      },
+      "requirements": {
+       "plugins": [
+        "ComfyUI-Impact-Pack",
+        "ComfyUI-MiniMaxH3-Audio-T8",
+        "ComfyUI-SolAttn_triton"
+       ]
+      }
+     },
+     {
+      "mode": "first_last_frame",
+      "label": "首尾帧",
+      "profile": "video.first_last_frame",
+      "source": "内置",
+      "file": "workflows/video/minimax/obb_fl2v_normal.json",
+      "axes": [
+       "duration",
+       "resolution",
+       "steps",
+       "seed",
+       "unet",
+       "clip",
+       "vae_video",
+       "vae_audio"
+      ],
+      "refs": {
+       "image": [
+        2,
+        2
+       ]
+      },
+      "variants": {
+       "normal": {
+        "label": "普通（20 步）",
+        "file": "workflows/video/minimax/obb_fl2v_normal.json"
+       },
+       "fast_refine": {
+        "label": "加速 + 二采",
+        "file": "workflows/video/minimax/obb_fl2v_fast_refine.json"
+       },
+       "ultra_refine": {
+        "label": "超清二采",
+        "file": "workflows/video/minimax/obb_fl2v_ultra_refine.json"
+       },
+       "preview_4step": {
+        "label": "极速预览（4 步）",
+        "file": "workflows/video/minimax/obb_fl2v_preview_4step.json"
+       }
+      },
+      "requirements": {
+       "plugins": [
+        "ComfyUI-Impact-Pack",
+        "ComfyUI-MiniMaxH3-Audio-T8",
+        "ComfyUI-SolAttn_triton"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "kind": "tts",
+    "label": "声音生成",
+    "modes": [
+     {
+      "mode": "preset",
+      "label": "旁白预设音色",
+      "profile": "tts.preset",
+      "source": "H3 原生语音",
+      "file": "workflows/sound/h3speech/speech_describe_api.json",
+      "axes": [
+       "language",
+       "render_seconds",
+       "steps",
+       "seed",
+       "acting_direction",
+       "emotion_intensity"
+      ],
+      "refs": {
+       "audio": [
+        0,
+        0
+       ]
+      },
+      "note": "复用 H3 主模型出旁白，零额外模型下载；描述已内置，一键可用",
+      "prompt_label": "台词（要念出来的文字）",
+      "prompt_placeholder": "把要说的台词写在这里，例如：夜里的风停了，我们把灯留着吧。",
+      "requirements": {
+       "plugins": [
+        "ComfyUI-MiniMaxH3-Audio-T8"
+       ]
+      }
+     },
+     {
+      "mode": "describe",
+      "label": "声音描述",
+      "profile": "tts.describe",
+      "source": "H3 原生语音",
+      "file": "workflows/sound/h3speech/speech_describe_api.json",
+      "axes": [
+       "voice_desc",
+       "language",
+       "emotion",
+       "render_seconds",
+       "steps",
+       "seed",
+       "acting_direction",
+       "emotion_intensity"
+      ],
+      "refs": {
+       "audio": [
+        0,
+        0
+       ]
+      },
+      "note": "复用 H3 主模型；用文字设计音色（voice_description）",
+      "prompt_label": "台词（要念出来的文字）",
+      "prompt_placeholder": "把要说的台词写在这里，例如：夜里的风停了，我们把灯留着吧。",
+      "requirements": {
+       "plugins": [
+        "ComfyUI-MiniMaxH3-Audio-T8"
+       ]
+      }
+     },
+     {
+      "mode": "clone",
+      "label": "声音克隆",
+      "profile": "tts.clone",
+      "source": "H3 原生语音",
+      "file": "workflows/sound/h3speech/speech_clone_api.json",
+      "axes": [
+       "language",
+       "emotion",
+       "render_seconds",
+       "steps",
+       "seed",
+       "acting_direction",
+       "emotion_intensity"
+      ],
+      "refs": {
+       "audio": [
+        1,
+        1
+       ]
+      },
+      "note": "复用 H3 主模型；上传参考音频复刻音色（需 1 个音频）",
+      "prompt_label": "台词（要念出来的文字）",
+      "prompt_placeholder": "把要说的台词写在这里，例如：夜里的风停了，我们把灯留着吧。",
+      "requirements": {
+       "plugins": [
+        "ComfyUI-MiniMaxH3-Audio-T8"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "kind": "music",
+    "label": "音乐生成",
+    "modes": [
+     {
+      "mode": "preset",
+      "label": "音乐预设（只需歌词）",
+      "profile": "music.preset",
+      "source": "内置",
+      "file": "workflows/sound/minimax_music3_api.json",
+      "axes": [
+       "music_style",
+       "music_singer",
+       "music_texture",
+       "lyrics",
+       "max_duration",
+       "steps",
+       "cfg_scale",
+       "seed"
+      ],
+      "refs": {},
+      "prompt_required": false,
+      "prompt_label": "补充说明（可选）",
+      "prompt_placeholder": "可留空 —— 音乐描述已由上面的风格／演唱者／音色自动拼好",
+      "note": "只填歌词即可；风格/演唱者/音色从下拉选，自动拼进 caption。",
+      "requirements": {
+       "nodes": [
+        "UNETLoader",
+        "CLIPLoader",
+        "MiniMaxMusic3TextEncode",
+        "EmptyMiniMaxMusic3LatentAudio",
+        "VAEDecodeAudioTiled",
+        "SaveAudio"
+       ],
+       "models": [
+        "models/diffusion_models/minimax_music3_dit_int8_convrot.safetensors",
+        "models/text_encoders/minimax_music3_text_encoder_pruned_int8_convrot.safetensors",
+        "models/vae/minimax_music3_dav.safetensors"
+       ]
+      }
+     },
+     {
+      "mode": "create",
+      "label": "音乐创作",
+      "profile": "music.create",
+      "source": "内置",
+      "file": "workflows/sound/minimax_music3_api.json",
+      "axes": [
+       "lyrics",
+       "max_duration",
+       "seed",
+       "steps",
+       "cfg_scale",
+       "music_style",
+       "music_singer",
+       "music_texture"
+      ],
+      "refs": {
+       "image": [
+        0,
+        0
+       ],
+       "video": [
+        0,
+        0
+       ],
+       "audio": [
+        0,
+        0
+       ]
+      },
+      "requirements": {
+       "nodes": [
+        "UNETLoader",
+        "CLIPLoader",
+        "MiniMaxMusic3TextEncode",
+        "EmptyMiniMaxMusic3LatentAudio",
+        "VAEDecodeAudioTiled",
+        "SaveAudio"
+       ],
+       "models": [
+        "models/diffusion_models/minimax_music3_dit_int8_convrot.safetensors",
+        "models/text_encoders/minimax_music3_text_encoder_pruned_int8_convrot.safetensors",
+        "models/vae/minimax_music3_dav.safetensors"
+       ]
+      },
+      "note": "caption 由「风格/演唱者/音色 + 你的描述」拼成；装上即可用（模型已装齐）。",
+      "prompt_label": "音乐描述（风格 / 配器 / 情绪 / 场景）",
+      "prompt_placeholder": "一句话描述想要的音乐，例如：深夜的城市，窗外下着小雨，一个人慢慢走回家。"
+     }
+    ]
+   },
+   {
+    "kind": "system",
+    "label": "系统自检",
+    "hidden": true,
+    "modes": [
+     {
+      "mode": "smoke",
+      "label": "提交链路体检",
+      "profile": "system.smoke",
+      "source": "内置",
+      "file": "workflows/system/smoke_api.json",
+      "refs": {
+       "image": [
+        0,
+        0
+       ],
+       "video": [
+        0,
+        0
+       ],
+       "audio": [
+        0,
+        0
+       ]
+      },
+      "axes": [
+       "smoke_w",
+       "smoke_h"
+      ],
+      "hidden": true,
+      "note": "不加载模型、不占显存；仅用于验证提交链路。UI 不显示。",
+      "requirements": {}
+     }
+    ]
+   }
+  ],
+  "functional_legend": {
+   "functional=true": "真能生效的参数",
+   "functional=false": "🔴 内置参考实现里是假控件/死字段，标出来但不当作可用能力"
+  },
+  "prompt_input": {
+   "label": "提示词",
+   "type": "text",
+   "multiline": true,
+   "required": true,
+   "note": "H3 是多模态提示词（subject_definitions / [Shot N] / dialogue 等结构），写法见 h3-prompt-writing 技能。这是唯一必填项。"
+  },
+  "media_note": "素材槽位按每个模式的 references 上下限生成；前端不写死槽位数量。本地文件先传到网关 /api/uploads，提交时由网关送进 ComfyUI 的 input/。"
+ },
+ "assets": {
+  "image": []
+ }
+}

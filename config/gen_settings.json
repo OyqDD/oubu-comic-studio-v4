@@ -1,0 +1,24 @@
+{
+ "engine": "local",
+ "provider": "dashscope",
+ "keys": {},
+ "runninghub": {
+  "api_key": "",
+  "workflow_id": "",
+  "base": "https://www.runninghub.cn",
+  "instance": "",
+  "poll": 3
+ },
+ "render_backend": "local",
+ "trim_backfall": false,
+ "custom_video_id": "",
+ "rhtv": {
+  "canvas_id": "",
+  "base": "https://www.runninghub.cn",
+  "resolution": "768p",
+  "seconds": 5,
+  "jwt": ""
+ },
+ "agent_model": "qwen4-local",
+ "custom_image_id": ""
+}

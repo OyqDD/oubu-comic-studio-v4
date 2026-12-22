@@ -1,0 +1,609 @@
+{
+ "115": {
+  "inputs": {
+   "aspect_ratio": "16:9 (Widescreen)",
+   "megapixels": 0.4,
+   "multiple": 32
+  },
+  "class_type": "ResolutionSelector",
+  "_meta": {
+   "title": "一采"
+  }
+ },
+ "119": {
+  "inputs": {
+   "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+  },
+  "class_type": "VAELoader",
+  "_meta": {
+   "title": "加载VAE"
+  }
+ },
+ "120": {
+  "inputs": {
+   "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+  },
+  "class_type": "VAELoader",
+  "_meta": {
+   "title": "加载VAE"
+  }
+ },
+ "121": {
+  "inputs": {
+   "samples": [
+    "125",
+    1
+   ],
+   "vae": [
+    "120",
+    0
+   ]
+  },
+  "class_type": "VAEDecodeAudio",
+  "_meta": {
+   "title": "VAE解码（音频）"
+  }
+ },
+ "122": {
+  "inputs": {
+   "samples": [
+    "125",
+    0
+   ],
+   "vae": [
+    "119",
+    0
+   ]
+  },
+  "class_type": "VAEDecode",
+  "_meta": {
+   "title": "VAE解码"
+  }
+ },
+ "123": {
+  "inputs": {
+   "sampler_name": "euler"
+  },
+  "class_type": "KSamplerSelect",
+  "_meta": {
+   "title": "K采样器选择"
+  }
+ },
+ "124": {
+  "inputs": {
+   "scheduler": "beta",
+   "steps": [
+    "206",
+    0
+   ],
+   "denoise": 1,
+   "model": [
+    "178",
+    0
+   ]
+  },
+  "class_type": "BasicScheduler",
+  "_meta": {
+   "title": "基本调度器"
+  }
+ },
+ "125": {
+  "inputs": {
+   "noise": [
+    "129",
+    0
+   ],
+   "guider": [
+    "126",
+    0
+   ],
+   "sampler": [
+    "123",
+    0
+   ],
+   "sigmas": [
+    "124",
+    0
+   ],
+   "latent_image": [
+    "162",
+    0
+   ]
+  },
+  "class_type": "SamplerCustomAdvanced",
+  "_meta": {
+   "title": "自定义采样器（高级）"
+  }
+ },
+ "126": {
+  "inputs": {
+   "model": [
+    "178",
+    0
+   ],
+   "conditioning": [
+    "186",
+    0
+   ]
+  },
+  "class_type": "BasicGuider",
+  "_meta": {
+   "title": "基本引导器"
+  }
+ },
+ "127": {
+  "inputs": {
+   "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  },
+  "class_type": "UNETLoader",
+  "_meta": {
+   "title": "UNet加载器"
+  }
+ },
+ "128": {
+  "inputs": {
+   "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+   "type": "minimax",
+   "device": "default"
+  },
+  "class_type": "CLIPLoader",
+  "_meta": {
+   "title": "加载CLIP"
+  }
+ },
+ "129": {
+  "inputs": {
+   "noise_seed": 696809288949298
+  },
+  "class_type": "RandomNoise",
+  "_meta": {
+   "title": "随机噪波"
+  }
+ },
+ "131": {
+  "inputs": {
+   "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17",
+   "values.a": [
+    "132",
+    0
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "数学表达式"
+  }
+ },
+ "132": {
+  "inputs": {
+   "value": 5
+  },
+  "class_type": "PrimitiveFloat",
+  "_meta": {
+   "title": "Float (Duration)"
+  }
+ },
+ "137": {
+  "inputs": {
+   "image": "图片41 (1).png"
+  },
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "参考图1"
+  }
+ },
+ "138": {
+  "inputs": {
+   "value": "subject_definitions:\n- <Subject 1>: Xia Zhiwan, a woman in a grey crossover-knot deep-V cropped top and a black high-waisted bodycon mini skirt, confident rich-girl aura, faint smirk, her face and costume from <Picture 1>\n- <Subject 2>: A secluded Chinese teahouse interior with a wooden tea table, warm hanging lanterns and bamboo blinds, from <Picture 2>\nsummary: In a secluded teahouse, Xia Zhiwan sits alone at the tea table, regret creeping into her eyes as she turns the wooden bead bracelet on her wrist.\nretention_analysis: Keep Xia Zhiwan's grey cropped top and black mini skirt, the wooden tea table on the right side of the frame with the ceramic tea set, and the warm lantern light; keep her fingers on the wooden bead bracelet. Carry into act 2 her lowered gaze and the bracelet held in her hand at the same table.\ndetailed_description:\n[Frame continuity] Opening act of the episode: there is no previous tail frame; this shot starts the scene cold and its own last frame will serve as the opening reference for act 2.\n[Shot 1] 3D CG, cinematic, wide shot at eye level with a slow push-in: the secluded teahouse interior fills the deep background with bamboo blinds on the right side and a warm hanging lantern in the upper left; the wooden tea table with the ceramic tea set stands in the mid-ground at frame center-right; <Subject 1> sits alone at the right side of the table in the foreground, in three-quarter profile facing left, her fingertips tracing the wooden bead bracelet on her wrist; she stays almost still at first, lips closed, the only motion the slow camera push-in.\n[Shot 2] At 00:02.500, the camera cuts to a close-up over the shoulder, tracking: <Subject 1>'s hand fills the left third of the frame in the foreground, her thumb rubbing the smooth beads of the bracelet; <Subject 2> stays softly blurred in the deep background. <Subject 1> (S1) says in an off-screen voiceover: <d>[Chinese] 真不该听信夏小柔和冷晚霜的片面之词，</d> while her lips remain completely closed.\n[Shot 3] At 00:07.000, the camera cuts to a medium close-up in three-quarter profile, pushing in: <Subject 1> sits on the right side of the frame in the mid-ground, in three-quarter profile facing left toward the window, her brow creased with regret as she gazes past the bamboo blinds; <Subject 2> forms the lantern-lit background. <Subject 1> (S1) says in an off-screen voiceover: <d>[Chinese] 居然动摇了对楚夜的信任，</d> while her lips remain completely closed.\n[Shot 4] At 00:10.000, the camera cuts to a medium shot at eye level, pushing in: <Subject 1> sits at the left third of the frame in the mid-ground, facing camera, her hand closing around the wooden bead bracelet at frame center; the tea table edge and a steaming cup stay in the foreground. <Subject 1> (S1) says in an off-screen voiceover: <d>[Chinese] 还赌气分了三颗珠子给苏挽清。</d> while her lips remain completely closed.\n[Shot 5] At 00:13.500, the camera cuts to a medium close-up of her profile, panning right: <Subject 1> in profile facing right on the right side of the frame in the mid-ground, her eyes lowering as the lantern light catches the beads of the bracelet; she holds still, lips closed, as the frame settles on her regretful expression.\noverall_soundscape: quiet teahouse ambience, the faint clink of a ceramic teapot being set down, a soft breeze through the bamboo blinds, distant street murmur outside, the wooden beads of the bracelet brushing the tabletop.\nnon_diegetic_music: N/A"
+  },
+  "class_type": "PrimitiveStringMultiline",
+  "_meta": {
+   "title": "提示词"
+  }
+ },
+ "139": {
+  "inputs": {
+   "image": "图片11 (13).png"
+  },
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "参考图2"
+  }
+ },
+ "162": {
+  "inputs": {
+   "anything": [
+    "186",
+    1
+   ]
+  },
+  "class_type": "easy clearCacheAll",
+  "_meta": {
+   "title": "清除全部缓存"
+  }
+ },
+ "168": {
+  "inputs": {
+   "frame_rate": 24,
+   "loop_count": 0,
+   "filename_prefix": "2026-10-20/20261020_165643_Minimax_H3_Dual-stage_sampling_by_wuwukasi",
+   "format": "video/h264-mp4",
+   "pix_fmt": "yuv420p",
+   "crf": 10,
+   "save_metadata": true,
+   "trim_to_audio": false,
+   "pingpong": false,
+   "save_output": true,
+   "images": [
+    "225",
+    0
+   ],
+   "audio": [
+    "121",
+    0
+   ]
+  },
+  "class_type": "VHS_VideoCombine",
+  "_meta": {
+   "title": "Video Combine 🎥🅥🅗🅢"
+  }
+ },
+ "178": {
+  "inputs": {
+   "reuse_threshold": 0.3,
+   "start_percent": 1.0,
+   "end_percent": 1.0,
+   "verbose": false,
+   "model": [
+    "304",
+    0
+   ]
+  },
+  "class_type": "EasyCache",
+  "_meta": {
+   "title": "EasyCache"
+  }
+ },
+ "186": {
+  "inputs": {
+   "prompt": [
+    "138",
+    0
+   ],
+   "width": [
+    "115",
+    0
+   ],
+   "height": [
+    "115",
+    1
+   ],
+   "length": [
+    "131",
+    1
+   ],
+   "ref_image_size": "match",
+   "clip": [
+    "128",
+    0
+   ],
+   "vae": [
+    "119",
+    0
+   ],
+   "audio_vae": [
+    "120",
+    0
+   ],
+   "ref_images.ref_image_0": [
+    "137",
+    0
+   ],
+   "ref_images.ref_image_1": [
+    "139",
+    0
+   ]
+  },
+  "class_type": "MiniMaxH3ReferenceToVideo",
+  "_meta": {
+   "title": "MiniMax H3 参考转视频"
+  }
+ },
+ "206": {
+  "inputs": {
+   "value": 8
+  },
+  "class_type": "INTConstant",
+  "_meta": {
+   "title": "一采步数"
+  }
+ },
+ "207": {
+  "inputs": {
+   "reserved": 0.2,
+   "mode": "auto",
+   "seed": 858305536075288,
+   "auto_max_reserved": 0,
+   "clean_gpu_before": true,
+   "anything": [
+    "127",
+    0
+   ]
+  },
+  "class_type": "ReservedVRAMSetter",
+  "_meta": {
+   "title": "Set Reserved VRAM(GB) ⚙️"
+  }
+ },
+ "213": {
+  "inputs": {
+   "width": [
+    "214",
+    0
+   ],
+   "height": [
+    "214",
+    1
+   ],
+   "upscale_method": "nvidia_rtx_vsr",
+   "keep_proportion": "crop",
+   "pad_color": "0, 0, 0",
+   "crop_position": "center",
+   "divisible_by": 32,
+   "device": "cpu",
+   "image": [
+    "122",
+    0
+   ]
+  },
+  "class_type": "ImageResizeKJv2",
+  "_meta": {
+   "title": "Resize Image v2"
+  }
+ },
+ "214": {
+  "inputs": {
+   "aspect_ratio": "16:9 (Widescreen)",
+   "megapixels": 0.6,
+   "multiple": 32
+  },
+  "class_type": "ResolutionSelector",
+  "_meta": {
+   "title": "二采"
+  }
+ },
+ "215": {
+  "inputs": {
+   "value": 6
+  },
+  "class_type": "INTConstant",
+  "_meta": {
+   "title": "二采步数"
+  }
+ },
+ "216": {
+  "inputs": {
+   "video_latent": [
+    "219",
+    0
+   ],
+   "audio_latent": [
+    "221",
+    0
+   ]
+  },
+  "class_type": "PT_H3ConcatAVLatent",
+  "_meta": {
+   "title": "PT H3 Concat AV Latent"
+  }
+ },
+ "219": {
+  "inputs": {
+   "pixels": [
+    "286",
+    0
+   ],
+   "vae": [
+    "119",
+    0
+   ]
+  },
+  "class_type": "VAEEncode",
+  "_meta": {
+   "title": "VAE编码"
+  }
+ },
+ "221": {
+  "inputs": {
+   "audio": [
+    "121",
+    0
+   ],
+   "vae": [
+    "120",
+    0
+   ]
+  },
+  "class_type": "VAEEncodeAudio",
+  "_meta": {
+   "title": "VAE编码（音频）"
+  }
+ },
+ "222": {
+  "inputs": {
+   "noise": [
+    "129",
+    0
+   ],
+   "guider": [
+    "232",
+    0
+   ],
+   "sampler": [
+    "224",
+    0
+   ],
+   "sigmas": [
+    "223",
+    0
+   ],
+   "latent_image": [
+    "216",
+    0
+   ]
+  },
+  "class_type": "SamplerCustomAdvanced",
+  "_meta": {
+   "title": "自定义采样器（高级）"
+  }
+ },
+ "223": {
+  "inputs": {
+   "scheduler": "beta",
+   "steps": [
+    "215",
+    0
+   ],
+   "denoise": 0.2,
+   "model": [
+    "231",
+    0
+   ]
+  },
+  "class_type": "BasicScheduler",
+  "_meta": {
+   "title": "基本调度器"
+  }
+ },
+ "224": {
+  "inputs": {
+   "sampler_name": "res_multistep"
+  },
+  "class_type": "KSamplerSelect",
+  "_meta": {
+   "title": "K采样器选择"
+  }
+ },
+ "225": {
+  "inputs": {
+   "samples": [
+    "222",
+    0
+   ],
+   "vae": [
+    "119",
+    0
+   ]
+  },
+  "class_type": "VAEDecode",
+  "_meta": {
+   "title": "VAE解码"
+  }
+ },
+ "229": {
+  "inputs": {
+   "reserved": 0.2,
+   "mode": "auto",
+   "seed": 56669188880568,
+   "auto_max_reserved": 0,
+   "clean_gpu_before": true,
+   "anything": [
+    "306",
+    0
+   ]
+  },
+  "class_type": "ReservedVRAMSetter",
+  "_meta": {
+   "title": "Set Reserved VRAM(GB) ⚙️"
+  }
+ },
+ "231": {
+  "inputs": {
+   "reuse_threshold": 0.3,
+   "start_percent": 1.0,
+   "end_percent": 1.0,
+   "verbose": false,
+   "model": [
+    "305",
+    0
+   ]
+  },
+  "class_type": "EasyCache",
+  "_meta": {
+   "title": "EasyCache"
+  }
+ },
+ "232": {
+  "inputs": {
+   "model": [
+    "231",
+    0
+   ],
+   "conditioning": [
+    "186",
+    0
+   ]
+  },
+  "class_type": "BasicGuider",
+  "_meta": {
+   "title": "基本引导器"
+  }
+ },
+ "243": {
+  "inputs": {
+   "value": 608
+  },
+  "class_type": "INTConstant",
+  "_meta": {
+   "title": "参考素材短边分辨率"
+  }
+ },
+ "286": {
+  "inputs": {
+   "anything": [
+    "213",
+    0
+   ]
+  },
+  "class_type": "easy clearCacheAll",
+  "_meta": {
+   "title": "清除全部缓存"
+  }
+ },
+ "304": {
+  "inputs": {
+   "attention": "comfy kitchen attention",
+   "model": [
+    "207",
+    0
+   ]
+  },
+  "class_type": "ModelAttentionBackend",
+  "_meta": {
+   "title": "ModelAttentionBackend"
+  }
+ },
+ "305": {
+  "inputs": {
+   "attention": "comfy kitchen attention",
+   "model": [
+    "229",
+    0
+   ]
+  },
+  "class_type": "ModelAttentionBackend",
+  "_meta": {
+   "title": "ModelAttentionBackend"
+  }
+ },
+ "306": {
+  "inputs": {
+   "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  },
+  "class_type": "UNETLoader",
+  "_meta": {
+   "title": "UNet加载器"
+  }
+ }
+}

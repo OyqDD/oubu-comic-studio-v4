@@ -1,0 +1,38 @@
+# ---- 本机运行产物 ----
+logs/
+thumb_cache/
+canvas_out/
+uploads/
+review_marks/
+成片输出/
+音乐库/
+剧集/
+runtime/
+__pycache__/
+*.pyc
+!modules/core/*.pyc
+!modules/ui/*.pyc
+*.log
+*.tmp
+*.bak
+*.bak_*
+
+# ---- 仅凭证/私有素材忽略；config 下的 json 是空 Key 模板，随仓库分发 ----
+# 提示：你在界面里填过 Key 之后，config/gen_settings.json、config/custom_api.json 会变成本机私密文件，
+#       自己维护仓库时别把改动提交（可对这些文件执行 git update-index --skip-worktree）。
+config/dub_refs/
+config/*_参考音色.wav
+config/autodl_key
+config/autodl_key.pub
+config/*.pem
+config/*.key
+config/license.json
+config/act_sigs.json
+config/current_episode.json
+modules/render_progress.json
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
